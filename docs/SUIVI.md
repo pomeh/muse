@@ -11,6 +11,7 @@ Mis à jour le 2 décembre 2026. Pour reprendre : lire `AGENTS.md` et `PROJECT_S
 - Le catalogue privé `data/private/catalog.json` regroupe 325 entrées candidates, dont 47 groupes de titres ambigus : ce ne sont pas des chansons uniques vérifiées. Les collectes complémentaires, éditions et rapprochements restent incomplets ; ne pas choisir une édition standard pour elle-même. Faces B, raretés et reprises restent dans le périmètre, en distinguant autant que possible les versions live et les pistes non musicales.
 - Le catalogue complémentaire peut être préparé séparément et téléchargé dans IndexedDB : la recherche du lecteur donne priorité aux titres de tournée, puis propose les candidats avec leur provenance ; la révision les affiche aussi. Les doublons et versions restent signalés comme non vérifiés, sans paroles complémentaires. Sur cette machine le paquet contient 296 candidats hors tournée ; ce n'est pas un nombre de chansons uniques.
 - Le site `https://pomeh.github.io/muse/` a été déployé temporairement avec les 29 paroles ; le catalogue complémentaire reste absent. L'utilisateur a confirmé les droits et autorisé explicitement le suivi du paquet de paroles de tournée dans le dépôt. Les changements locaux ne sont pas encore déployés.
+- Le workflow Pages se déclenche sur les push vers `main`, y compris les fusions, et reste déclenchable manuellement. La source Pages doit être configurée sur GitHub Actions ; le premier déploiement automatique reste à vérifier après publication de ce changement.
 
 ## Données privées et publication
 
