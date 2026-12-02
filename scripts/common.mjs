@@ -7,7 +7,7 @@ export function classify(song, records) {
   if (!exact.length) return { status: 'no_exact_match', candidates: 0 };
   const album = exact.filter(r => normalize(r.albumName || '') === normalize(song.album));
   const pool = album.length ? album : exact;
-  if (pool.length !== 1 || !album.length) return { status: 'ambiguous', candidates: pool.length };
+  if (pool.length !== 1 || !album.length) return { status: 'ambiguous', candidates: pool.length, anySynced: pool.some(r => !!r.syncedLyrics), anyPlain: pool.some(r => !!r.plainLyrics), anyInstrumental: pool.some(r => r.instrumental === true), exactAlbum: album.length > 0 };
   const r = pool[0];
   return { status: 'candidate', candidates: 1, hasSynced: !!r.syncedLyrics, hasPlain: !!r.plainLyrics, instrumental: r.instrumental === true, versionVerified: false };
 }

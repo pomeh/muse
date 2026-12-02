@@ -15,7 +15,8 @@ async function api(resource, params) {
   return res.json();
 }
 try {
-  const channel = await api('channels', {part:'contentDetails', forHandle:'@muse'});
+  // The @muse handle now belongs to another account. Use the band's verified channel ID.
+  const channel = await api('channels', {part:'contentDetails', id:'UCGGhM6XCSJFQ6DTRffnKRIw'});
   const uploads = channel.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
   if (!uploads) throw new Error('Official channel uploads playlist not found');
   const candidates = [];

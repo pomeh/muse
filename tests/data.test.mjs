@@ -8,5 +8,7 @@ test('matching tolerates accents and does not choose ambiguous recordings', () =
   const record = {artistName:'Muse', trackName:'Example', albumName:'Album', syncedLyrics:'[00:01.00]fiction'};
   assert.equal(classify(song, [record]).status, 'candidate');
   assert.equal(classify(song, [record, record]).status, 'ambiguous');
+  assert.equal(classify(song, [record, record]).anySynced, true);
+  assert.equal(classify(song, [record, record]).exactAlbum, true);
   assert.equal(classify(song, [{...record, albumName:'Other'}]).status, 'ambiguous');
 });

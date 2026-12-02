@@ -1,14 +1,13 @@
-# Couverture initiale — non mesurée
+# Couverture initiale — 2 décembre 2026
 
-Périmètre : 29 titres signalés dans `PROJECT_SPEC.md`, dont l'exhaustivité et les versions restent à vérifier. Docker est désormais accessible et le socle a été testé. Les collectes attendent une identité client LRCLIB valide et, pour YouTube, une clé API ; aucune requête de collecte n'a encore été effectuée.
+Périmètre : 29 titres provisoires de `PROJECT_SPEC.md` ; la liste et les versions restent à vérifier. Les collectes ont été exécutées dans Docker le 2 décembre 2026. Les rapports détaillés restent dans `reports/private/`, ignoré par Git ; aucune parole n'y est enregistrée.
 
-| Mesure | Résultat |
-|---|---|
-| Paroles LRCLIB, simples ou synchronisées | Inconnu ; 0 titre interrogé sur 29 |
-| Versions et durées confirmées | Inconnu |
-| Vidéos officielles ou communautaires et intégrabilité | Inconnu ; 0 titre vérifié sur 29 |
-| Droits de publication des paroles | Non établis |
+## LRCLIB
 
-Zéro titre interrogé ne signifie pas zéro résultat disponible. Les estimations issues d'une recherche Web partielle ne constituent pas une mesure de couverture. Le script LRCLIB produit un rapport local ignoré par Git, sans texte des paroles ; les candidats doivent encore être revus et les droits établis. La collecte et la vérification YouTube restent à implémenter et nécessitent une clé. Ne pas publier ce rapport local sans examen des conditions applicables aux indicateurs dérivés.
+Les 29 titres ont été interrogés. Pour chacun, au moins un résultat correspondant exactement au titre et à l'artiste comporte des paroles simples et au moins un comporte des paroles synchronisées. Ce sont des indicateurs de présence, pas des enregistrements validés : 7 titres ont un seul candidat avec album exact et 22 présentent plusieurs candidats ou une autre ambiguïté. L'album correspond exactement pour 27 titres ; 2 doivent être examinés. L'éventuelle différence de durée et le contenu des paroles n'ont pas été vérifiés. Les droits de conservation et redistribution restent à établir ; aucun texte n'est publié.
 
-Un collecteur d'inventaire de la chaîne officielle YouTube est maintenant préparé (`data:videos`) ; il exige une clé et n'a pas encore été exécuté. Il produit des candidats à examiner, pas une mesure confirmée de toutes les vidéos possibles.
+## YouTube
+
+La collecte inventorie uniquement les uploads de la chaîne officielle du groupe et vérifie l'intégrabilité déclarée des candidats ; elle ne vérifie pas leur correspondance musicale ni leur disponibilité effective dans tous les pays. Le rapport détaillé reste local et doit être actualisé ou supprimé conformément aux conditions YouTube. Les candidats et les indicateurs dérivés ne sont pas publiés automatiquement, en attendant une clarification de ces conditions. Des recherches complémentaires sur d'autres chaînes sont nécessaires.
+
+Attention : l'URL `@muse` de la spécification pointe désormais vers un autre compte ; la chaîne officielle du groupe est [`@Museband`](https://www.youtube.com/channel/UCGGhM6XCSJFQ6DTRffnKRIw). Le premier inventaire, réalisé sur le mauvais compte, a été écarté et remplacé.

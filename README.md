@@ -35,3 +35,5 @@ docker compose run --rm tools npm run data:videos
 ```
 
 La collecte pagine la playlist des uploads et vérifie les candidats avec `videos.list`. Le rapport local privé contient les identifiants et restrictions ; une erreur préserve le dernier rapport complet et aucun candidat n'est sélectionné automatiquement. Cette première mesure ne couvre pas les autres chaînes et ne prouve ni la bonne version ni la lecture effective. Les données YouTube doivent être actualisées ou supprimées conformément à leurs conditions ; le rapport n'est pas publié. Les corrections manuelles, les recherches complémentaires et la reprise de collecte restent à implémenter.
+
+La chaîne officielle du groupe est actuellement `@Museband` ; le collecteur utilise son identifiant de chaîne vérifié, car `@muse` désigne un autre compte. Les rapports de couverture sont provisoires : plusieurs versions peuvent correspondre à un titre et une vidéo déclarée intégrable peut être indisponible dans certains contextes.

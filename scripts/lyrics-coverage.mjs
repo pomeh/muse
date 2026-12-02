@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, rename } from 'node:fs/promises';
 import { readJson, classify } from './common.mjs';
 const client = process.env.LRCLIB_CLIENT;
 if (!client || !/[(@]/.test(client)) throw new Error('Set LRCLIB_CLIENT to an identifying name/version and contact URL or email.');
@@ -17,10 +17,11 @@ for (const song of catalog.songs) {
   } catch (error) {
     output.songs.push({ songId: song.id, status: 'error', error: String(error.message) });
     // Stop on any failure rather than risk continuing after throttling.
-    await writeFile('reports/private/lyrics-coverage.json', JSON.stringify(output, null, 2) + '\n');
+    await writeFile('reports/private/lyrics-coverage.partial.json', JSON.stringify(output, null, 2) + '\n');
     throw error;
   }
-  await writeFile('reports/private/lyrics-coverage.json', JSON.stringify(output, null, 2) + '\n');
+  await writeFile('reports/private/lyrics-coverage.partial.json', JSON.stringify(output, null, 2) + '\n');
   await new Promise(resolve => setTimeout(resolve, 2000));
 }
+await rename('reports/private/lyrics-coverage.partial.json', 'reports/private/lyrics-coverage.json');
 console.log('Metadata-only candidate report: reports/private/lyrics-coverage.json');
