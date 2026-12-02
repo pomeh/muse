@@ -10,7 +10,7 @@ export function selectGroups(groups, albums) {
 }
 export function selectRelease(releases, album) {
   const eligible = releases.filter(r => r.status === 'Official' && /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') && normalize(r.title || '') === normalize(album) && !/deluxe|bonus|anniversary|remaster|remix|special|expanded|live/i.test(r.disambiguation || ''));
-  eligible.sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  eligible.sort((a,b) => Number(b.country === 'GB') - Number(a.country === 'GB') || a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   if (!eligible.length) throw new Error(`Album ${album}: no suitable dated official edition; manual selection required`);
   return eligible[0];
 }

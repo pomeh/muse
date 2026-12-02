@@ -51,7 +51,7 @@ for (const group of selected) {
   const full = await api(`release/${edition.id}`,{inc:'recordings'});
   if (full.id !== edition.id) throw new Error(`Incorrect release for ${group.title}`);
   const tracks = normalizeTracks(full,group.title,tour);
-  albums.push({title:group.title,releaseGroupId:group.id,releaseId:edition.id,releaseDate:edition.date,selection:'earliest dated official matching title; provisional',tracks});
+  albums.push({title:group.title,releaseGroupId:group.id,releaseId:edition.id,releaseDate:edition.date,selection:'official matching title, UK preferred, provisional',tracks});
   console.log(`${group.title}: ${tracks.length} tracks`);
 }
 const output = {schemaVersion:1,source:{provider:'MusicBrainz',artistId,url:`https://musicbrainz.org/artist/${artistId}`,fetchedAt:new Date().toISOString()},scope:'studio albums listed in tour catalog; editions provisional; no singles or B-sides',albums};

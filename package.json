@@ -5,6 +5,8 @@
   "scripts": {
     "data:lyrics": "node scripts/lyrics-coverage.mjs",
     "data:discography": "node scripts/fetch-discography.mjs",
+    "data:releases": "node scripts/fetch-releases.mjs",
+    "data:catalog": "node scripts/build-private-catalog.mjs",
     "data:import-lyrics": "node scripts/import-lyrics-cli.mjs",
     "data:concerts": "node scripts/import-concerts.mjs",
     "data:videos": "node scripts/video-coverage.mjs",

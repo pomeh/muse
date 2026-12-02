@@ -10,6 +10,7 @@ test('selects only exact studio album and refuses ambiguous groups', () => {
 test('selects earliest suitable official edition, with no silent fallback', () => {
   const releases = [{id:'b',title:'Example',status:'Official',date:'2001-02-01'},{id:'a',title:'Example',status:'Official',date:'2000-02-01'},{id:'x',title:'Example',status:'Official',date:'1999-02-01',disambiguation:'deluxe'}];
   assert.equal(selectRelease(releases,'Example').id,'a');
+  assert.equal(selectRelease([...releases,{id:'uk',title:'Example',status:'Official',date:'2002-01-01',country:'GB'}], 'Example').id,'uk');
   assert.throws(()=>selectRelease([], 'Example'));
 });
 test('tracklist preserves tour ids and refuses incomplete media', () => {

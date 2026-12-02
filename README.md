@@ -61,3 +61,12 @@ docker compose run --rm tools npm run data:discography
 ```
 
 La commande utilise l'identité et le contact configurés dans `LRCLIB_CLIENT` pour identifier également le client MusicBrainz. Elle recherche les albums figurant dans le catalogue de tournée, puis choisit pour chacun une édition officielle datée au titre exact et en récupère les pistes. Elle limite les appels et conserve localement `data/private/studio-albums.json`. L'édition la plus ancienne retenue est provisoire : elle n'est pas nécessairement standard et peut contenir des bonus ou des pistes non musicales. Les titres sont rapprochés de la tournée uniquement si titre et album correspondent ; les autres reçoivent un identifiant provisoire basé sur l'enregistrement MusicBrainz. Les reprises, singles et faces B hors albums ne sont pas encore couverts. Une collecte interrompue ne remplace pas le dernier résultat complet.
+
+Pour élargir progressivement aux albums, compilations, singles et EP officiels :
+
+```sh
+docker compose run --rm tools npm run data:releases
+docker compose run --rm tools npm run data:catalog
+```
+
+La première commande conserve chaque sortie collectée séparément dans `data/private/releases/` et reprend sans retélécharger celles déjà présentes. Elle privilégie les éditions officielles britanniques au titre exact sans marqueur deluxe, puis la date ; ce classement est une hypothèse à vérifier, pas une preuve d'édition standard. Le catalogue privé `data/private/catalog.json` regroupe les enregistrements identiques, conserve les liens vers les sorties, et signale les titres identiques associés à des enregistrements distincts sans les fusionner automatiquement. Le nombre de candidats n'est pas un nombre de chansons uniques. La collecte est incomplète tant que toutes les sorties n'ont pas été examinées : plusieurs éditions de singles peuvent contenir des faces B différentes ; des raretés, reprises de concert et sorties non officielles nécessitent d'autres sources. Les données privées ne sont pas publiées par `data:build`.
