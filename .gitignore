@@ -3,3 +3,5 @@ node_modules/
 data/private/
 reports/private/
 public/data/
+
+dist/

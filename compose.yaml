@@ -9,3 +9,21 @@ services:
       LRCLIB_CLIENT: ${LRCLIB_CLIENT:-}
       YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
       MUSICBRAINZ_MAX_RUNTIME_MS: ${MUSICBRAINZ_MAX_RUNTIME_MS:-0}
+  dev:
+    build: .
+    working_dir: /work
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    volumes:
+      - .:/work
+    ports:
+      - "5173:5173"
+    command: npm run dev
+  preview:
+    build: .
+    working_dir: /work
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    volumes:
+      - .:/work
+    ports:
+      - "4173:4173"
+    command: npm run preview

@@ -124,3 +124,17 @@ docker compose run --rm tools npm run data:releases -- --retry-issues
 ```
 
 Les imports locaux de paroles et de concerts acceptent les identifiants de `data/tour.json` ainsi que ceux du catalogue privé `data/private/catalog.json` lorsqu'il existe. Les identifiants issus de MusicBrainz restent provisoires tant que les rapprochements ne sont pas validés.
+
+### Première interface locale
+
+```bash
+docker compose run --rm tools npm ci
+docker compose up dev
+# http://localhost:5173
+
+docker compose run --rm tools npm run build
+docker compose up preview
+# http://localhost:4173
+```
+
+Depuis l'accueil, sélectionner les 29 fichiers JSON dans `data/private/lyrics/` avec « Importer les fichiers JSON ». Ils restent dans IndexedDB sur cet appareil et ne sont pas inclus dans le build. Les données de tournée et les sélections de paroles sont provisoires. La liste n'est pas une setlist ordonnée ; le lecteur horodaté est un minuteur manuel, sans synchronisation audio. Les données du navigateur peuvent être supprimées par celui-ci. Le fonctionnement hors ligne et l'installation restent à vérifier sur la véritable URL GitHub Pages et sur mobile avant publication.
