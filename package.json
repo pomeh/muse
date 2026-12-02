@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "data:lyrics": "node scripts/lyrics-coverage.mjs",
+    "data:videos": "node scripts/video-coverage.mjs",
+    "data:build": "node scripts/build-data.mjs",
     "data:validate": "node scripts/validate.mjs",
     "data:report": "node scripts/report.mjs",
     "test": "node --test tests/*.test.mjs"

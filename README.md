@@ -19,3 +19,19 @@ docker compose run --rm tools npm run data:report
 ```
 
 Le rapport `reports/private/lyrics-coverage.json` persiste sur l'hôte et est ignoré par Git. La collecte ne conserve aucun texte, s'arrête à la première erreur et recommence actuellement depuis le début à la relance ; les correspondances ambiguës et les versions ne sont pas validées. Ne pas interpréter une erreur comme une absence. La collecte vidéo, l'import autorisé, la génération des packs et la publication ne sont pas encore implémentés. Sous Linux, définir `LOCAL_UID` et `LOCAL_GID` dans `.env` si nécessaire pour les permissions ; sur Docker Desktop, le partage de fichiers gère habituellement la correspondance.
+
+Construire un catalogue statique **provisoire, limité aux métadonnées** :
+
+```sh
+docker compose run --rm tools npm run data:build
+```
+
+La sortie ignorée par Git est `public/data/manifest.json` et un répertoire immuable identifié par SHA-256. Le manifeste ne bascule qu'après validation et écriture complète du catalogue. Ce n'est pas encore un pack téléchargeable, ni la discographie complète ; aucun texte de paroles ni setlist n'est publié. Le lien du manifeste est relatif au répertoire de données pour permettre un déploiement sous sous-chemin.
+
+Pour inventorier les vidéos de la chaîne officielle, activer YouTube Data API et renseigner `YOUTUBE_API_KEY` dans `.env`, puis :
+
+```sh
+docker compose run --rm tools npm run data:videos
+```
+
+La collecte pagine la playlist des uploads et vérifie les candidats avec `videos.list`. Le rapport local privé contient les identifiants et restrictions, et peut être incomplet en cas d'erreur ; aucun candidat n'est sélectionné automatiquement. Cette première mesure ne couvre pas les autres chaînes et ne prouve ni la bonne version ni la lecture effective. Les données YouTube doivent être actualisées ou supprimées conformément à leurs conditions ; le rapport n'est pas publié. Les corrections manuelles, les recherches complémentaires et la reprise de collecte restent à implémenter.

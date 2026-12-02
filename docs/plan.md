@@ -8,3 +8,7 @@
 6. **Livraison** : workflows Docker cohérents, construire séparément application et données, assembler l'artefact Pages ; vérifier sous-chemin, installation, service worker, mise à jour et mode avion sur Android et iOS.
 
 Les fréquences des configurations sont calculées uniquement sur les concerts complets recensés et autorisés ; l'échantillon et ses limites doivent être visibles. Les métadonnées et textes manquants ne deviennent jamais des faits inventés. L'import local et les données expirées exigent une politique de stockage explicite avant mise en production.
+
+## Avancement complémentaire
+
+Le module LRC, le regroupement des concerts complets, la validation initiale et une publication atomique de métadonnées provisoires sont préparés. Le collecteur vidéo inventorie la chaîne officielle et vérifie les candidats, mais ne couvre pas les autres chaînes. Ces composants et leurs tests restent à exécuter dans Docker. Les modèles et validations complets, l'import autorisé et les packs de paroles restent à développer.
