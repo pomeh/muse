@@ -1,6 +1,6 @@
 # Muse Concert Companion — préparation des données
 
-Projet non officiel. Cette première étape contient le catalogue provisoire de la tournée et un début d'outillage ; aucune interface ni application PWA n'est encore livrée. Lire [le suivi courant](docs/SUIVI.md), [l'analyse des sources](docs/data-sources.md), [les modèles](docs/data-models.md), [le plan](docs/plan.md) et [la couverture](reports/coverage.md).
+Projet non officiel. Une première interface PWA et un catalogue provisoire de la tournée sont disponibles pour le développement local. Lire [le suivi courant](docs/SUIVI.md), [l'analyse des sources](docs/data-sources.md), [les modèles](docs/data-models.md), [le plan](docs/plan.md) et [la couverture](reports/coverage.md).
 
 Docker et Docker Compose sont les seules dépendances de développement sur l'hôte. L'image, les tests, la validation et la génération du catalogue ont été exécutés avec Docker Compose le 2 décembre 2026.
 
@@ -150,3 +150,5 @@ Cette commande valide les 29 sélections de `data/private/lyrics/` et crée `pub
 Le bouton « Reprendre » retrouve la dernière chanson et sa position en pause. Dans le lecteur, les réglages permettent de modifier la vitesse, la taille du texte, l'auto-lecture après un balayage et le maintien de l'écran allumé lorsque le navigateur le permet. Les paroles téléchargées peuvent être supprimées de l'appareil depuis l'accueil. Les titres sont présentés dans le répertoire provisoire, pas dans un ordre de concert validé.
 
 Depuis une chanson, « Recherche » permet d'ouvrir un autre titre du répertoire puis de revenir à la chanson précédente et à sa position. La recherche est limitée aux titres de tournée actuellement disponibles ; la consultation temporaire ne remplace pas la session enregistrée.
+
+Le mode concert conserve la dernière position et propose la liste provisoire sans prétendre reproduire une setlist. Le mode révision présente ces mêmes titres par ordre alphabétique sans modifier la session de concert. Le catalogue complet et le lecteur vidéo restent à réaliser.
