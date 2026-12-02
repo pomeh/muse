@@ -11,4 +11,4 @@ Les fréquences des configurations sont calculées uniquement sur les concerts c
 
 ## Avancement complémentaire
 
-Le module LRC, le regroupement des concerts complets, la validation initiale et une publication atomique de métadonnées provisoires sont préparés. Le collecteur vidéo inventorie la chaîne officielle et vérifie les candidats, mais ne couvre pas les autres chaînes. Ces composants et leurs tests restent à exécuter dans Docker. Les modèles et validations complets, l'import autorisé et les packs de paroles restent à développer.
+Le module LRC, le regroupement des concerts complets, la validation initiale et une publication atomique de métadonnées provisoires sont préparés. Le collecteur vidéo inventorie la chaîne officielle et vérifie les candidats, mais ne couvre pas les autres chaînes. Le 2 décembre 2026, six tests, la validation et la génération des métadonnées ont réussi dans Docker ; le test de publication vérifie aussi la conservation du manifeste en cas d'entrée invalide. Les collecteurs réseau attendent leur configuration. Les modèles et validations complets, l'import autorisé et les packs de paroles restent à développer.

@@ -2,7 +2,7 @@
 
 Projet non officiel. Cette première étape contient le catalogue provisoire de la tournée et un début d'outillage ; aucune interface ni application PWA n'est encore livrée. Lire [l'analyse des sources](docs/data-sources.md), [les modèles](docs/data-models.md), [le plan](docs/plan.md) et [la couverture](reports/coverage.md).
 
-Docker et Docker Compose sont les seules dépendances de développement sur l'hôte. Les commandes ci-dessous n'ont pas encore pu être exécutées dans l'environnement de travail initial, faute de Docker accessible.
+Docker et Docker Compose sont les seules dépendances de développement sur l'hôte. L'image, les tests, la validation et la génération du catalogue ont été exécutés avec Docker Compose le 2 décembre 2026.
 
 ```sh
 docker compose build
@@ -34,4 +34,4 @@ Pour inventorier les vidéos de la chaîne officielle, activer YouTube Data API 
 docker compose run --rm tools npm run data:videos
 ```
 
-La collecte pagine la playlist des uploads et vérifie les candidats avec `videos.list`. Le rapport local privé contient les identifiants et restrictions, et peut être incomplet en cas d'erreur ; aucun candidat n'est sélectionné automatiquement. Cette première mesure ne couvre pas les autres chaînes et ne prouve ni la bonne version ni la lecture effective. Les données YouTube doivent être actualisées ou supprimées conformément à leurs conditions ; le rapport n'est pas publié. Les corrections manuelles, les recherches complémentaires et la reprise de collecte restent à implémenter.
+La collecte pagine la playlist des uploads et vérifie les candidats avec `videos.list`. Le rapport local privé contient les identifiants et restrictions ; une erreur préserve le dernier rapport complet et aucun candidat n'est sélectionné automatiquement. Cette première mesure ne couvre pas les autres chaînes et ne prouve ni la bonne version ni la lecture effective. Les données YouTube doivent être actualisées ou supprimées conformément à leurs conditions ; le rapport n'est pas publié. Les corrections manuelles, les recherches complémentaires et la reprise de collecte restent à implémenter.

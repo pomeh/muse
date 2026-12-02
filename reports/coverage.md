@@ -1,6 +1,6 @@
 # Couverture initiale — non mesurée
 
-Périmètre : 29 titres signalés dans `PROJECT_SPEC.md`, dont l'exhaustivité et les versions restent à vérifier. Aucune requête de collecte n'a pu être exécutée : Docker n'est pas installé ou accessible dans l'environnement courant, alors que le projet impose Docker pour toute collecte et tout test.
+Périmètre : 29 titres signalés dans `PROJECT_SPEC.md`, dont l'exhaustivité et les versions restent à vérifier. Docker est désormais accessible et le socle a été testé. Les collectes attendent une identité client LRCLIB valide et, pour YouTube, une clé API ; aucune requête de collecte n'a encore été effectuée.
 
 | Mesure | Résultat |
 |---|---|
