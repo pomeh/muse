@@ -22,7 +22,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "data:pack-lyrics": "node scripts/build-lyrics-pack.mjs"
+    "data:pack-lyrics": "node scripts/build-lyrics-pack.mjs",
+    "data:pack-catalog": "node scripts/pack-catalog.mjs"
   },
   "engines": {
     "node": ">=22"

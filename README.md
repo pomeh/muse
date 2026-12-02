@@ -149,6 +149,14 @@ Cette commande valide les 29 sélections de `data/private/lyrics/` et crée `pub
 
 Le bouton « Reprendre » retrouve la dernière chanson et sa position en pause. Dans le lecteur, les réglages permettent de modifier la vitesse, la taille du texte, l'auto-lecture après un balayage et le maintien de l'écran allumé lorsque le navigateur le permet. Les paroles téléchargées peuvent être supprimées de l'appareil depuis l'accueil. Les titres sont présentés dans le répertoire provisoire, pas dans un ordre de concert validé.
 
-Depuis une chanson, « Recherche » permet d'ouvrir un autre titre du répertoire puis de revenir à la chanson précédente et à sa position. La recherche est limitée aux titres de tournée actuellement disponibles ; la consultation temporaire ne remplace pas la session enregistrée.
+Depuis une chanson, « Recherche » permet d'ouvrir un autre titre puis de revenir à la chanson précédente et à sa position. La consultation temporaire ne remplace pas la session de concert enregistrée.
 
-Le mode concert conserve la dernière position et propose la liste provisoire sans prétendre reproduire une setlist. Le mode révision présente ces mêmes titres par ordre alphabétique sans modifier la session de concert. Le catalogue complet et le lecteur vidéo restent à réaliser.
+Le mode concert conserve la dernière position et propose la liste provisoire sans prétendre reproduire une setlist. Le mode révision présente les titres par ordre alphabétique sans modifier la session de concert. Le lecteur vidéo reste à réaliser.
+
+Pour rendre recherchables localement les candidats du catalogue privé :
+
+```sh
+docker compose run --rm tools npm run data:pack-catalog
+```
+
+Cette commande valide les métadonnées et crée `public/data/catalog-private.json`, ignoré par Git et copié dans `dist/data/` lors du build. Dans l'application, « Télécharger le catalogue » le conserve dans IndexedDB pour les recherches hors ligne ; il peut être supprimé indépendamment des paroles. Les titres de tournée restent prioritaires dans la recherche du lecteur. Les autres entrées représentent des enregistrements candidats incomplets et non vérifiés, avec leur provenance MusicBrainz ; plusieurs peuvent correspondre au même titre. Le paquet n'inclut pas leurs paroles. Une génération ou un téléchargement invalide conserve la version précédente. Ce fichier est destiné à un usage local : ne pas le publier avant d'avoir établi les conditions applicables aux données et à leur redistribution.
