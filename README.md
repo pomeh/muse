@@ -13,6 +13,18 @@ docker compose -f compose.test.yaml down
 
 La première construction télécharge l'image Playwright et les dépendances. Les tests simulent un smartphone et le passage hors ligne dans Chromium ; ils ne remplacent pas les vérifications d'installation PWA et de Wake Lock sur des appareils réels ni sur l'URL GitHub Pages définitive.
 
+### Préparer GitHub Pages
+
+```sh
+docker compose run --build --rm pages
+```
+
+Cette commande exécute les tests et la validation dans Docker, puis construit un artefact statique isolé dans `.pages-output/`, ignoré par Git. Elle refuse de remplacer un répertoire de sortie non vide ; vider ou déplacer volontairement l'ancien artefact avant une nouvelle génération. Le build Pages exclut les données privées et les fichiers de `public/data/`, même s'ils sont présents localement. Un contrôle refuse les fichiers inattendus. Les boutons de téléchargement des paroles et du catalogue échoueront donc explicitement sur ce premier site tant que des données autorisées ne seront pas fournies par un circuit de publication adapté.
+
+Après création ou configuration du dépôt GitHub et autorisation de publication, sélectionner **GitHub Actions** dans les paramètres Pages, pousser les changements, puis lancer manuellement le workflow **Prepare and deploy GitHub Pages** depuis l'onglet Actions. Le workflow teste le site sur `/muse/`, reconstruit l'artefact isolé et utilise les actions officielles Pages. Il ne se déclenche pas automatiquement au push. Aucun déploiement n'est effectué par les commandes locales. Voir la [documentation GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+Après publication, vérifier l'installation PWA, le Service Worker et le redémarrage hors ligne sur l'URL réelle, notamment son sous-chemin, puis sur Android et iOS. Le manifest actuel ne contient qu'une icône SVG : prévoir des icônes PNG adaptées et vérifier l'installation sur les navigateurs cibles.
+
 ```sh
 docker compose build
 docker compose run --rm tools npm test

@@ -27,3 +27,9 @@ services:
     ports:
       - "4173:4173"
     command: npm run preview
+  pages:
+    build:
+      context: .
+      dockerfile: Dockerfile.pages
+    volumes:
+      - ./.pages-output:/output

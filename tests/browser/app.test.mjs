@@ -38,6 +38,13 @@ test('download, offline reader, catalog search, concert session and deletion', a
     await page.getByRole('button', { name: /Répertoire/ }).click();
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.ready).scope), baseURL);
+    const manifest = await page.evaluate(async () => {
+      const url = new URL(document.querySelector('link[rel="manifest"]').href);
+      const manifest = await (await fetch(url)).json();
+      return { startUrl: new URL(manifest.start_url, url).href, scope: new URL(manifest.scope, url).href };
+    });
+    assert.deepEqual(manifest, { startUrl: baseURL, scope: baseURL });
     await context.setOffline(true);
     await page.reload();
     await page.getByRole('button', { name: /Reprendre : Be With You/ }).click();

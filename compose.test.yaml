@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile.test-site
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/muse/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -18,6 +18,6 @@ services:
         condition: service_healthy
     network_mode: service:site
     environment:
-      TEST_BASE_URL: http://localhost:4173/
+      TEST_BASE_URL: http://localhost:4173/muse/
     init: true
     ipc: host

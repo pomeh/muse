@@ -8,3 +8,4 @@ reports/private
 .env*
 public/data
 dist
+.pages-output
