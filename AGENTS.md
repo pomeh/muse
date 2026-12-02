@@ -30,6 +30,8 @@
 
 ## Work tracking and handoff
 
+- Follow Semantic Versioning (SemVer) for project versions.
+- Use Conventional Commits for commit messages.
 - At the start of substantial work, read `docs/SUIVI.md` alongside `PROJECT_SPEC.md`; verify its claims against the repository and available local data.
 - Keep `docs/SUIVI.md` current when work changes the project state: record completed work, exact remaining steps, blockers and decisions, verification, and the location and Git status of generated or private data. Replace stale status rather than accumulating contradictory snapshots.
 - When the user requests a handoff, update the tracking file in the repository so another agent or chat can resume without relying on conversation history. Do not copy secrets or protected content into it.
