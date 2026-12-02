@@ -1,12 +1,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
-import { readJson } from './common.mjs';
 import { parseLrc } from './lrc.mjs';
+import { knownSongs } from './known-songs.mjs';
 
 // Files are local-only; claiming permission never authorizes publication.
-export async function importLyrics({ input, songId, source, permissionNote, catalogPath = 'data/tour.json', outputDir = 'data/private/lyrics' }) {
-  const tour = await readJson(catalogPath);
-  if (!tour.songs.some(song => song.id === songId)) throw new Error('Unknown song ID');
+export async function importLyrics({ input, songId, source, permissionNote, catalogPath = 'data/tour.json', additionalCatalogPath = 'data/private/catalog.json', outputDir = 'data/private/lyrics' }) {
+  const songs = await knownSongs(catalogPath, additionalCatalogPath);
+  if (!songs.some(song => song.id === songId)) throw new Error('Unknown song ID');
   if (typeof source !== 'string' || !source.trim() || typeof permissionNote !== 'string' || !permissionNote.trim()) throw new Error('Source and permission note are required');
   const extension = extname(input).toLowerCase();
   if (!['.lrc', '.txt'].includes(extension)) throw new Error('Only TXT or LRC files are supported');

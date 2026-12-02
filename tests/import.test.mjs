@@ -12,7 +12,9 @@ test('local lyrics import requires a known song and source and does not overwrit
     const catalogPath = join(dir, 'catalog.json'), input = join(dir, 'fixture.lrc'), outputDir = join(dir, 'out');
     await writeFile(catalogPath, JSON.stringify({songs:[{id:'muse-example'}]}));
     await writeFile(input, '[00:01.00]Fictional words\n[00:02.00]More fiction');
-    const args = {input, catalogPath, outputDir, songId:'muse-example', source:'fictional fixture', permissionNote:'test fixture'};
+    const additionalCatalogPath = join(dir, 'private-catalog.json');
+    await writeFile(additionalCatalogPath, JSON.stringify({songs:[{id:'mb-recording-example'}]}));
+    const args = {input, catalogPath, additionalCatalogPath, outputDir, songId:'muse-example', source:'fictional fixture', permissionNote:'test fixture'};
     await assert.rejects(importLyrics({...args, songId:'unknown'}));
     await assert.rejects(importLyrics({...args, source:''}));
     const result = await importLyrics(args);
@@ -21,6 +23,7 @@ test('local lyrics import requires a known song and source and does not overwrit
     assert.deepEqual(data.lines.map(line => line.startMs), [1000, 2000]);
     await assert.rejects(importLyrics(args), {code:'EEXIST'});
     assert.deepEqual(JSON.parse(await readFile(result.path, 'utf8')), data);
+    await importLyrics({...args, songId:'mb-recording-example'});
   } finally { await rm(dir, {recursive:true, force:true}); }
 });
 test('setlists group by content, not JSON property order', () => {

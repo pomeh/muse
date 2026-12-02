@@ -87,3 +87,11 @@ MUSICBRAINZ_MAX_RUNTIME_MS=480000 docker compose run --rm tools npm run data:rel
 ```
 
 La limite s'applique à la session de collecte ; les sorties terminées restent disponibles pour une reprise ultérieure.
+
+Les sorties dont aucune édition automatique ne convenait restent signalées lors des reprises. Pour réessayer aussi ces cas après modification des données ou des critères :
+
+```sh
+docker compose run --rm tools npm run data:releases -- --retry-issues
+```
+
+Les imports locaux de paroles et de concerts acceptent les identifiants de `data/tour.json` ainsi que ceux du catalogue privé `data/private/catalog.json` lorsqu'il existe. Les identifiants issus de MusicBrainz restent provisoires tant que les rapprochements ne sont pas validés.

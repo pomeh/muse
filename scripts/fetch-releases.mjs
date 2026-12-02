@@ -5,6 +5,10 @@ import { readJson } from './common.mjs';
 import { selectRelease, normalizeTracks } from './studio-albums.mjs';
 const artist='9c9f1380-2516-4fc9-a3e6-f9f61941d090';
 const tour=await readJson('data/tour.json');
+let previousIssues=[];
+try { previousIssues=(await readJson('data/private/release-index.json')).issues || []; }
+catch(e) { if(e.code !== 'ENOENT') throw e; }
+const retryIssues=process.argv.includes('--retry-issues');
 const groups=await browse('release-group',{artist},'release-groups','release-group-count');
 const eligible=groups.filter(g => ['Album','Single','EP'].includes(g['primary-type']) && !(g['secondary-types'] || []).some(t => ['Live','Remix','Interview','Spokenword','Audiobook','DJ-mix'].includes(t)));
 await mkdir('data/private/releases',{recursive:true});
@@ -12,6 +16,8 @@ const issues=[];
 for (const [index,group] of eligible.entries()) {
   const path=`data/private/releases/${group.id}.json`;
   try { const existing=await readJson(path); if (existing.releaseGroupId === group.id && Array.isArray(existing.tracks) && existing.tracks.length) {console.log(`${index+1}/${eligible.length} ${group.title}: cached`); continue;} } catch(e) { if(e.code !== 'ENOENT') throw e; }
+  const previous=previousIssues.find(issue=>issue.releaseGroupId===group.id && /no suitable dated official edition/.test(issue.error));
+  if(previous && !retryIssues) {issues.push(previous); console.log(`${index+1}/${eligible.length} ${group.title}: still needs review`); continue;}
   try {
     const editions=await browse('release',{'release-group':group.id,status:'official'},'releases','release-count');
     const edition=selectRelease(editions,group.title);

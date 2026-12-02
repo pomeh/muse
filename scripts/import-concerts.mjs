@@ -1,11 +1,12 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { readJson } from './common.mjs';
 import { validateConcerts, summarizeConcerts } from './concerts.mjs';
+import { knownSongs } from './known-songs.mjs';
 const path = process.argv[2];
 if (!path || process.argv.length !== 3) throw new Error('Usage: data:concerts -- PATH');
 const catalog = await readJson('data/tour.json');
 const input = await readJson(path);
-const errors = validateConcerts(input, new Set(catalog.songs.map(song => song.id)));
+const errors = validateConcerts(input, new Set((await knownSongs()).map(song => song.id)));
 if (errors.length) throw new Error(errors.join('\n'));
 if (input.some(concert => concert.tourId !== catalog.tourId)) throw new Error('Concert tourId must match the catalog');
 const report = { schemaVersion:1, generatedAt:new Date().toISOString(), concerts:input, summary:summarizeConcerts(input), publicationPermission:'unverified' };
