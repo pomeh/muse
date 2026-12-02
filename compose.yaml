@@ -33,10 +33,3 @@ services:
       dockerfile: Dockerfile.pages
     volumes:
       - ./.pages-output:/output
-  pages-lyrics:
-    build:
-      context: .
-      dockerfile: Dockerfile.pages
-    entrypoint: ["node", "/tools/scripts/pages-lyrics.mjs"]
-    volumes:
-      - ./.pages-output:/output

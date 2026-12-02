@@ -19,13 +19,13 @@ La première construction télécharge l'image Playwright et les dépendances. L
 docker compose run --build --rm pages
 ```
 
-Cette commande exécute les tests et la validation dans Docker, puis construit un artefact statique isolé dans `.pages-output/`, ignoré par Git. Elle refuse de remplacer un répertoire de sortie non vide ; vider ou déplacer volontairement l'ancien artefact avant une nouvelle génération. Le build Pages exclut les données privées et les fichiers de `public/data/`, même s'ils sont présents localement. Un contrôle refuse les fichiers inattendus. Les boutons de téléchargement des paroles et du catalogue échoueront donc explicitement sur ce premier site tant que des données autorisées ne seront pas fournies par un circuit de publication adapté.
+Cette commande exécute les tests et la validation dans Docker, puis construit un artefact statique isolé dans `.pages-output/`, ignoré par Git. Elle refuse de remplacer un répertoire de sortie non vide ; vider ou déplacer volontairement l'ancien artefact avant une nouvelle génération. Le build inclut et valide le paquet de paroles de tournée suivi dans `public/data/lyrics-tour.json` ; il exclut les autres données privées. Le catalogue complémentaire reste indisponible sur Pages.
 
 Après création ou configuration du dépôt GitHub et autorisation de publication, sélectionner **GitHub Actions** dans les paramètres Pages, pousser les changements, puis lancer manuellement le workflow **Prepare and deploy GitHub Pages** depuis l'onglet Actions. Le workflow teste le site sur `/muse/`, reconstruit l'artefact isolé et utilise les actions officielles Pages. Il ne se déclenche pas automatiquement au push. Aucun déploiement n'est effectué par les commandes locales. Voir la [documentation GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 Après publication, vérifier l'installation PWA, le Service Worker et le redémarrage hors ligne sur l'URL réelle, notamment son sous-chemin, puis sur Android et iOS. Le manifest actuel ne contient qu'une icône SVG : prévoir des icônes PNG adaptées et vérifier l'installation sur les navigateurs cibles.
 
-Pour un essai temporaire explicitement autorisé avec paroles, le workflow manuel accepte l'option `include_lyrics`. Il attend le secret GitHub Actions `LYRICS_PACK_GZIP_BASE64`, contenant le paquet de tournée JSON compressé en gzip puis encodé en base64. Il valide les 29 entrées avant d'ajouter le fichier à l'artefact, sans placer les paroles dans Git. Sans l'option, aucun paquet n'est publié. Supprimer le secret après le test et retirer le site lorsque celui-ci est terminé ; l'artefact Actions est conservé un jour. Une fois publié, le paquet est accessible à tout visiteur et peut avoir été conservé dans des caches ou téléchargé sur des appareils.
+Le paquet de tournée est inclus directement depuis le dépôt, sans secret GitHub Actions. Il est public après déploiement. Sa génération reste indépendante du build ; le contrôle Pages refuse un paquet invalide ou incomplet.
 
 ```sh
 docker compose build
@@ -166,9 +166,9 @@ Pour préparer le téléchargement des paroles en local, exécuter d’abord :
 docker compose run --rm tools npm run data:pack-lyrics
 ```
 
-Cette commande valide les 29 sélections de `data/private/lyrics/` et crée `public/data/lyrics-tour.json`, ignoré par Git. Depuis le site, « Télécharger les paroles » récupère ce fichier statique et les enregistre dans IndexedDB sur l’appareil. Les sélections et la liste sont provisoires ; la liste n’est pas une setlist ordonnée. Le lecteur est un minuteur manuel sans synchronisation audio. Les données du navigateur peuvent être supprimées par celui-ci.
+Cette commande valide les 29 sélections de `data/private/lyrics/` et crée `public/data/lyrics-tour.json`, suivi par Git. Depuis le site, « Télécharger les paroles » récupère ce fichier statique et les enregistre dans IndexedDB sur l’appareil. Les sélections et la liste sont provisoires ; la liste n’est pas une setlist ordonnée. Le lecteur est un minuteur manuel sans synchronisation audio. Les données du navigateur peuvent être supprimées par celui-ci.
 
-**Le paquet contient des paroles protégées : servir ou déployer ce fichier le rend accessible aux visiteurs.** Tout build effectué après sa génération le copie dans `dist/data/lyrics-tour.json` et doit donc rester privé tant que les droits de publication ne sont pas établis. La génération des données est indépendante du build ; sans ce paquet, le bouton indique que les paroles sont indisponibles. L’installation et le fonctionnement hors ligne restent à vérifier sur la véritable URL GitHub Pages et sur mobile avant publication.
+L'utilisateur a autorisé la publication du paquet de tournée dans le dépôt. Tout build le copie dans `dist/data/lyrics-tour.json` ; la génération des données reste indépendante du build. L’installation et le fonctionnement hors ligne restent à vérifier sur mobile et sur l'URL GitHub Pages après déploiement.
 
 Le bouton « Reprendre » retrouve la dernière chanson et sa position en pause. Dans le lecteur, les réglages permettent de modifier la vitesse, la taille du texte, l'auto-lecture après un balayage et le maintien de l'écran allumé lorsque le navigateur le permet. Les paroles téléchargées peuvent être supprimées de l'appareil depuis l'accueil. Les titres sont présentés dans le répertoire provisoire, pas dans un ordre de concert validé.
 

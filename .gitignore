@@ -2,7 +2,8 @@
 node_modules/
 data/private/
 reports/private/
-public/data/
+public/data/*
+!public/data/lyrics-tour.json
 
 dist/
 .pages-output/
