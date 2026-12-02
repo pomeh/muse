@@ -24,10 +24,10 @@ for (const [index,group] of eligible.entries()) {
     console.log(`${index+1}/${eligible.length} ${group.title}: ${tracks.length} tracks`);
   } catch(e) {
     issues.push({releaseGroupId:group.id,title:group.title,error:e.message});
-    if (/MusicBrainz HTTP|fetch failed|timeout/i.test(e.message)) { console.error(`Network error at ${group.title}; restart to resume: ${e.message}`); break; }
+    if (/MusicBrainz HTTP|fetch failed|timeout|time limit|backoff limit|Retry-After/i.test(e.message)) { console.error(`Collection stopped at ${group.title}; restart to resume: ${e.message}`); break; }
     console.error(`Needs review: ${group.title}: ${e.message}`);
   }
 }
 const temp=`data/private/.release-index-${randomUUID()}.json`;
 try { await writeFile(temp,JSON.stringify({schemaVersion:1,checkedAt:new Date().toISOString(),artistId:artist,releaseGroups:eligible.map(g=>({id:g.id,title:g.title,primaryType:g['primary-type'],secondaryTypes:g['secondary-types'] || []})),issues},null,2)+'\n'); await rename(temp,'data/private/release-index.json'); } finally { await rm(temp,{force:true}); }
-if (issues.some(x=>/MusicBrainz HTTP|fetch failed|timeout/i.test(x.error))) process.exitCode=1;
+if (issues.some(x=>/MusicBrainz HTTP|fetch failed|timeout|time limit|backoff limit|Retry-After/i.test(x.error))) process.exitCode=1;

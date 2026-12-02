@@ -79,3 +79,11 @@ docker compose run --rm tools npm run data:catalog
 ```
 
 Cette collecte nécessite `data/private/release-index.json`, créé par `data:releases`. Elle est reprenable et peut nécessiter un grand nombre d'appels ; chaque édition est conservée séparément. Les pistes ainsi trouvées restent des candidats à dédoublonner et ne prouvent pas à elles seules l'exhaustivité des raretés ou reprises.
+
+Les collecteurs `data:releases` et `data:variants` appliquent un délai exponentiel aux erreurs HTTP 5xx, 429 et réseau, plafonné à deux minutes. Si `Retry-After` dépasse ce plafond, ils s'arrêtent plutôt que de reprendre trop tôt. Pour limiter une session (valeur en millisecondes), par exemple huit minutes :
+
+```sh
+MUSICBRAINZ_MAX_RUNTIME_MS=480000 docker compose run --rm tools npm run data:releases
+```
+
+La limite s'applique à la session de collecte ; les sorties terminées restent disponibles pour une reprise ultérieure.
