@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "tourId": "muse-wow-signal-2026",
+  "source": "PROJECT_SPEC.md#13-données-déjà-recensées--the-wow-signal-tour-2026",
+  "status": "provisional",
+  "playlist": "https://www.deezer.com/fr/playlist/16019149143",
+  "songs": [
+    {"id":"muse-be-with-you","title":"Be With You","album":"The Wow! Signal"},
+    {"id":"muse-cryogen","title":"Cryogen","album":"The Wow! Signal"},
+    {"id":"muse-hexagons","title":"Hexagons","album":"The Wow! Signal"},
+    {"id":"muse-hush","title":"Hush","album":"The Wow! Signal"},
+    {"id":"muse-nightshift-superstar","title":"Nightshift Superstar","album":"The Wow! Signal"},
+    {"id":"muse-the-dark-forest","title":"The Dark Forest","album":"The Wow! Signal"},
+    {"id":"muse-the-sickness-in-you-and-i","title":"The Sickness in You & I","album":"The Wow! Signal"},
+    {"id":"muse-unravelling","title":"Unravelling","album":"The Wow! Signal"},
+    {"id":"muse-knights-of-cydonia","title":"Knights of Cydonia","album":"Black Holes and Revelations"},
+    {"id":"muse-map-of-the-problematique","title":"Map of the Problematique","album":"Black Holes and Revelations"},
+    {"id":"muse-starlight","title":"Starlight","album":"Black Holes and Revelations"},
+    {"id":"muse-supermassive-black-hole","title":"Supermassive Black Hole","album":"Black Holes and Revelations"},
+    {"id":"muse-take-a-bow","title":"Take a Bow","album":"Black Holes and Revelations"},
+    {"id":"muse-hysteria","title":"Hysteria","album":"Absolution"},
+    {"id":"muse-stockholm-syndrome","title":"Stockholm Syndrome","album":"Absolution"},
+    {"id":"muse-time-is-running-out","title":"Time Is Running Out","album":"Absolution"},
+    {"id":"muse-new-born","title":"New Born","album":"Origin of Symmetry"},
+    {"id":"muse-plug-in-baby","title":"Plug In Baby","album":"Origin of Symmetry"},
+    {"id":"muse-resistance","title":"Resistance","album":"The Resistance"},
+    {"id":"muse-undisclosed-desires","title":"Undisclosed Desires","album":"The Resistance"},
+    {"id":"muse-united-states-of-eurasia","title":"United States of Eurasia (+Collateral Damage)","album":"The Resistance"},
+    {"id":"muse-uprising","title":"Uprising","album":"The Resistance"},
+    {"id":"muse-madness","title":"Madness","album":"The 2nd Law"},
+    {"id":"muse-psycho","title":"Psycho","album":"Drones"},
+    {"id":"muse-algorithm","title":"Algorithm","album":"Simulation Theory"},
+    {"id":"muse-thought-contagion","title":"Thought Contagion","album":"Simulation Theory"},
+    {"id":"muse-kill-or-be-killed","title":"Kill or Be Killed","album":"Will of the People"},
+    {"id":"muse-wont-stand-down","title":"Won't Stand Down","album":"Will of the People"},
+    {"id":"muse-unintended","title":"Unintended","album":"Showbiz"}
+  ],
+  "observations": {
+    "configurations": [
+      {"name":"A","variants":["muse-hush","muse-time-is-running-out"],"referenceConcerts":["Paris 2026-11-27","Amsterdam 2026-11-30"]},
+      {"name":"B","variants":["muse-unravelling","muse-map-of-the-problematique"],"referenceConcerts":["Amsterdam 2026-11-29"]}
+    ],
+    "reportedCommonCore":"identical, not independently verified",
+    "optionalSnippets":["Citizen Erased","Shimmering Scars"],
+    "orderedSetlists":null
+  }
+}

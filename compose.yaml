@@ -1,0 +1,9 @@
+services:
+  tools:
+    build: .
+    working_dir: /work
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    volumes:
+      - .:/work
+    environment:
+      LRCLIB_CLIENT: ${LRCLIB_CLIENT:-}

@@ -1,0 +1,12 @@
+{
+  "name": "muse-concert-companion-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data:lyrics": "node scripts/lyrics-coverage.mjs",
+    "data:validate": "node scripts/validate.mjs",
+    "data:report": "node scripts/report.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

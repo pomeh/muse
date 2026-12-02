@@ -1,0 +1,12 @@
+# Couverture initiale — non mesurée
+
+Périmètre : 29 titres signalés dans `PROJECT_SPEC.md`, dont l'exhaustivité et les versions restent à vérifier. Aucune requête de collecte n'a pu être exécutée : Docker n'est pas installé ou accessible dans l'environnement courant, alors que le projet impose Docker pour toute collecte et tout test.
+
+| Mesure | Résultat |
+|---|---|
+| Paroles LRCLIB, simples ou synchronisées | Inconnu ; 0 titre interrogé sur 29 |
+| Versions et durées confirmées | Inconnu |
+| Vidéos officielles ou communautaires et intégrabilité | Inconnu ; 0 titre vérifié sur 29 |
+| Droits de publication des paroles | Non établis |
+
+Zéro titre interrogé ne signifie pas zéro résultat disponible. Les estimations issues d'une recherche Web partielle ne constituent pas une mesure de couverture. Le script LRCLIB produit un rapport local ignoré par Git, sans texte des paroles ; les candidats doivent encore être revus et les droits établis. La collecte et la vérification YouTube restent à implémenter et nécessitent une clé. Ne pas publier ce rapport local sans examen des conditions applicables aux indicateurs dérivés.
