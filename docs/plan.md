@@ -1,8 +1,10 @@
 # Plan progressif et état
 
+L'état courant et les consignes de reprise sont dans [SUIVI.md](SUIVI.md). Les notes ci-dessous conservent l'historique ; les constats et chiffres anciens peuvent avoir été dépassés.
+
 1. **Socle de données** : relevé des 29 titres provisoires, provenance interne, modèles cibles et contrôle structurel initial. Réalisé ici ; vérification indépendante et schémas runtime complets restent à faire.
-2. **Sources et couverture** : lancer la mesure LRCLIB, examiner chaque correspondance et les durées ; collecter l'inventaire YouTube avec une clé et vérifier les vidéos avec l'API. Publier seulement les indicateurs dont l'exploitation est autorisée. Aujourd'hui les deux couvertures sont inconnues ; voir `reports/coverage.md`.
-3. **Collecte et normalisation** : compléter collecteurs MusicBrainz et YouTube, import de concerts autorisés, parsing LRC, corrections manuelles verrouillées, reprise, limitation et contrôles de version. Les scripts actuels ne couvrent que le catalogue et une première mesure LRCLIB ; ils ne constituent pas encore le pipeline complet.
+2. **Sources et couverture** : examiner les correspondances LRCLIB et YouTube et leurs durées après les premières mesures. Publier seulement les indicateurs dont l'exploitation est autorisée ; voir `reports/coverage.md`.
+3. **Collecte et normalisation** : compléter collecteurs MusicBrainz et YouTube, import de concerts autorisés, parsing LRC, corrections manuelles verrouillées, reprise, limitation et contrôles de version. Les scripts existants ne constituent pas encore le pipeline complet.
 4. **Génération** : validation runtime complète, concert et références, expiration, rapports, packs autorisés et manifest à checksum ; construire dans un répertoire temporaire puis remplacer atomiquement la version valide. Fournir des fixtures fictives et des tests réseau simulé. Définir les permissions de redistribution avant publication.
 5. **Application** : initialiser React/TypeScript/Vite, PWA et stockage IndexedDB, navigation et langues ; développer ensuite concert puis révision et recherche. Le moteur temporel doit être indépendant, YouTube étant source de vérité si synchronisé.
 6. **Livraison** : workflows Docker cohérents, construire séparément application et données, assembler l'artefact Pages ; vérifier sous-chemin, installation, service worker, mise à jour et mode avion sur Android et iOS.
