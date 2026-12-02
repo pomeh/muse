@@ -25,6 +25,8 @@ Après création ou configuration du dépôt GitHub et autorisation de publicati
 
 Après publication, vérifier l'installation PWA, le Service Worker et le redémarrage hors ligne sur l'URL réelle, notamment son sous-chemin, puis sur Android et iOS. Le manifest actuel ne contient qu'une icône SVG : prévoir des icônes PNG adaptées et vérifier l'installation sur les navigateurs cibles.
 
+Pour un essai temporaire explicitement autorisé avec paroles, le workflow manuel accepte l'option `include_lyrics`. Il attend le secret GitHub Actions `LYRICS_PACK_GZIP_BASE64`, contenant le paquet de tournée JSON compressé en gzip puis encodé en base64. Il valide les 29 entrées avant d'ajouter le fichier à l'artefact, sans placer les paroles dans Git. Sans l'option, aucun paquet n'est publié. Supprimer le secret après le test et retirer le site lorsque celui-ci est terminé ; l'artefact Actions est conservé un jour. Une fois publié, le paquet est accessible à tout visiteur et peut avoir été conservé dans des caches ou téléchargé sur des appareils.
+
 ```sh
 docker compose build
 docker compose run --rm tools npm test

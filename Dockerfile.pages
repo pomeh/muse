@@ -12,4 +12,8 @@ RUN npm test && npm run data:validate && npm run build && node scripts/verify-pa
 
 FROM node:22.14.0-alpine
 COPY --from=build /app/dist /site
+COPY --from=build /app/src/lyrics-pack.js /tools/src/lyrics-pack.js
+COPY --from=build /app/data/tour.json /tools/data/tour.json
+COPY --from=build /app/package.json /tools/package.json
+COPY --from=build /app/scripts/pages-lyrics.mjs /tools/scripts/pages-lyrics.mjs
 CMD ["sh", "-c", "test -z \"$(ls -A /output)\" || { echo 'Output directory must be empty' >&2; exit 1; }; cp -R /site/. /output/"]

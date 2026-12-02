@@ -2,6 +2,11 @@ name: Prepare and deploy GitHub Pages
 
 on:
   workflow_dispatch:
+    inputs:
+      include_lyrics:
+        description: Include the temporary authorized lyrics pack
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,12 +24,18 @@ jobs:
         run: docker compose -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tester
       - name: Build and verify the static artifact
         run: docker compose run --build --rm pages
+      - name: Add the validated temporary lyrics pack
+        if: ${{ inputs.include_lyrics }}
+        env:
+          LYRICS_PACK_GZIP_BASE64: ${{ secrets.LYRICS_PACK_GZIP_BASE64 }}
+        run: docker compose run --build --rm -e LYRICS_PACK_GZIP_BASE64 pages-lyrics
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: .pages-output
+          retention-days: 1
   deploy:
     needs: build
     runs-on: ubuntu-latest
