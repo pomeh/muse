@@ -53,3 +53,11 @@ docker compose run --rm tools npm run data:concerts -- data/private/releves.json
 ```
 
 Le JSON est un tableau de concerts. Chaque concert contient `id`, `tourId` (celui de `data/tour.json`), `date` ISO, `city`, `source` (`provider` et URL HTTP), et `entries`, dans l'ordre réel. Chaque entrée contient `songId`, `type` (`full`, `snippet`, `intro`, `instrumental`) et `encore` (booléen). Tous les identifiants doivent exister dans le catalogue. Le résultat privé `data/private/concerts.json` inclut les configurations identiques et les occurrences des morceaux complets. L'import refuse d'écraser un résultat existant ; il ne publie rien et ne valide pas les droits de la source.
+
+Collecter une base de discographie depuis MusicBrainz :
+
+```sh
+docker compose run --rm tools npm run data:discography
+```
+
+La commande utilise l'identité et le contact configurés dans `LRCLIB_CLIENT` pour identifier également le client MusicBrainz. Elle parcourt les enregistrements directement crédités au groupe, au rythme maximal d'une requête par seconde, et conserve localement `data/private/musicbrainz-recordings.json`. Les titres normalisés constituent des groupes de candidats, pas des chansons validées : ils peuvent inclure des versions alternatives, des contenus non musicaux, et manquer des reprises ou morceaux inédits. Les champs et rapprochements sont à contrôler avant intégration au catalogue. Une collecte interrompue ne remplace pas le dernier résultat complet.
