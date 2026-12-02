@@ -28,6 +28,27 @@ docker compose run --rm tools npm run data:collect-lyrics
 
 Chaque recherche terminée est enregistrée dans `data/private/lrclib/<songId>.json`, hors Git et hors génération publique, avec ses textes, les métadonnées et la date de recherche. Les titres et artistes doivent correspondre exactement après normalisation ; tous les résultats correspondants sont conservés, y compris les versions alternatives. Aucun n'est sélectionné ni validé automatiquement, même si l'album correspond. Un résultat vide signifie seulement qu'aucun résultat exact n'a été trouvé. La commande saute les fichiers existants, s'arrête à la première erreur et peut être relancée ; pour refaire volontairement une recherche, déplacer son fichier privé au préalable. Les imports dans `data/private/lyrics/` ne sont pas modifiés. Les droits de publication restent à établir.
 
+La collecte complémentaire parcourt les titres distincts du catalogue privé, en excluant les titres de tournée déjà recherchés et les titres portant explicitement une mention live. Ce regroupement réduit les requêtes sans affirmer que des enregistrements de même titre sont identiques ; le catalogue reste incomplet.
+
+```sh
+docker compose run --rm tools npm run data:collect-lyrics -- --scope=catalog
+```
+
+Pour rapprocher les candidats de tournée des durées MusicBrainz et sélectionner les cas uniques à titre provisoire :
+
+```sh
+docker compose run --rm tools npm run data:review-tour-lyrics
+docker compose run --rm tools npm run data:select-tour-lyrics
+```
+
+Le rapport privé `reports/private/lyrics-tour-review.json` ne contient pas les textes : il classe les candidats selon album puis écart de durée, avec des empreintes pour comparer les textes simples identiques. La sélection automatique exige un seul candidat avec album exact et durée à deux secondes près. Pour sélectionner explicitement un autre candidat du rapport :
+
+```sh
+docker compose run --rm tools npm run data:select-lyrics -- SONG_ID LRCLIB_ID
+```
+
+Les sélections sont enregistrées dans `data/private/lyrics/`, avec leur source et le statut de version non vérifiée. Elles ne remplacent jamais un fichier existant. Leur synchronisation et leur contenu restent à contrôler ; le rapprochement de métadonnées ne prouve pas l'exactitude des paroles.
+
 Construire un catalogue statique **provisoire, limité aux métadonnées** :
 
 ```sh

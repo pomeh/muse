@@ -19,7 +19,7 @@ export async function collectSong(song, { outputDir, client, fetcher = fetch, no
   const candidates = records.filter(r => typeof r.artistName === 'string' && typeof r.trackName === 'string' && normalize(r.artistName) === 'muse' && normalize(r.trackName) === normalize(song.title)).map(r => ({
     id: r.id, artist: r.artistName, title: r.trackName, album: r.albumName, durationSeconds: r.duration,
     instrumental: r.instrumental === true, plainLyrics: r.plainLyrics ?? null, syncedLyrics: r.syncedLyrics ?? null,
-    exactAlbum: typeof r.albumName === 'string' && normalize(r.albumName) === normalize(song.album),
+    exactAlbum: typeof r.albumName === 'string' && typeof song.album === 'string' && normalize(r.albumName) === normalize(song.album),
     source: `https://lrclib.net/api/get/${r.id}`
   }));
   if (candidates.some(r => !Number.isSafeInteger(r.id) || r.id < 1)) throw new Error('Invalid LRCLIB record ID');
@@ -33,12 +33,27 @@ export async function collectSong(song, { outputDir, client, fetcher = fetch, no
   return result.status;
 }
 
-export async function collectTour({ catalogPath = 'data/tour.json', outputDir = 'data/private/lrclib', client, fetcher = fetch, delay = () => new Promise(resolve => setTimeout(resolve, 2000)), log = console.log }) {
+export function catalogQueries(tour, catalog) {
+  const seen = new Set(tour.map(song => normalize(song.title)));
+  const result = [];
+  for (const song of catalog) {
+    if (!song?.id || typeof song.title !== 'string' || /(?:\(|\s[-–—]\s)\s*(?:live\b|concert\b|acoustic session\b)/i.test(song.title)) continue;
+    const key = normalize(song.title);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    result.push(song);
+  }
+  return result;
+}
+
+export async function collectTour({ catalogPath = 'data/tour.json', additionalCatalogPath = 'data/private/catalog.json', scope = 'tour', outputDir = 'data/private/lrclib', client, fetcher = fetch, delay = () => new Promise(resolve => setTimeout(resolve, 2000)), log = console.log }) {
   if (!client || !/[(@]/.test(client)) throw new Error('Set LRCLIB_CLIENT to an identifying name/version and contact URL or email.');
   const catalog = await readJson(catalogPath);
-  for (const [index, song] of catalog.songs.entries()) {
+  if (!['tour', 'catalog'].includes(scope)) throw new Error('Invalid scope');
+  const songs = scope === 'tour' ? catalog.songs : catalogQueries(catalog.songs, (await readJson(additionalCatalogPath)).songs);
+  for (const [index, song] of songs.entries()) {
     const status = await collectSong(song, { outputDir, client, fetcher });
-    log(`${index + 1}/${catalog.songs.length} ${song.id}: ${status}`);
+    log(`${index + 1}/${songs.length} ${song.id}: ${status}`);
     if (status !== 'existing') await delay();
   }
 }

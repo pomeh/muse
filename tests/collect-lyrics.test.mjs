@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { collectSong } from '../scripts/collect-lyrics.mjs';
+import { collectSong, catalogQueries } from '../scripts/collect-lyrics.mjs';
 
 const song = { id: 'muse-example', title: 'Example', album: 'Example Album' };
 const record = { id: 123, artistName: 'Muse', trackName: 'Example', albumName: 'Example Album', duration: 123, instrumental: false, plainLyrics: 'Fictional words', syncedLyrics: '[00:01.00]Fictional words' };
@@ -25,6 +25,20 @@ test('private collection keeps all exact candidates and never overwrites', async
   } finally { await rm(dir, {recursive:true, force:true}); }
 });
 
+test('catalog searches each normalized non-live title once without treating recordings as identical', () => {
+  const tour = [{id:'tour', title:'Example'}];
+  const catalog = [{id:'a', title:'Example'}, {id:'b', title:'Other'}, {id:'c', title:'Other'}, {id:'d', title:'Other (live)'}, {id:'e', title:'Third'}, {id:'f', title:'Live Forever'}];
+  assert.deepEqual(catalogQueries(tour, catalog).map(s => s.id), ['b', 'e', 'f']);
+});
+
+test('catalog entry without an album can be collected', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'muse-lrclib-'));
+  try {
+    assert.equal(await collectSong({id:'muse-example', title:'Example'}, {outputDir:dir, client:'test', fetcher:async () => response([record])}), 'review_required');
+    assert.equal(JSON.parse(await readFile(join(dir,'muse-example.json'), 'utf8')).candidates[0].exactAlbum, false);
+  } finally { await rm(dir, {recursive:true, force:true}); }
+});
+
 test('empty result is recorded, failures remain retryable and IDs cannot escape the directory', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'muse-lrclib-'));
   try {
@@ -33,5 +47,20 @@ test('empty result is recorded, failures remain retryable and IDs cannot escape 
     await assert.rejects(collectSong({...song, id:'../escape'}, args));
     await assert.rejects(collectSong({...song, id:'error'}, {...args, fetcher: async () => ({ok:false, status:429, headers:new Headers()})}), /429/);
     assert.equal(await collectSong({...song, id:'error'}, args), 'no_exact_match');
+  } finally { await rm(dir, {recursive:true, force:true}); }
+});
+
+test('selection preserves provenance and refuses to replace an existing import', async () => {
+  const { selectCandidate } = await import('../scripts/select-lrclib.mjs');
+  const dir = await mkdtemp(join(tmpdir(), 'muse-select-'));
+  try {
+    const args = {outputDir: dir, client:'test', fetcher:async () => response([record])};
+    await collectSong(song, args);
+    const path = await selectCandidate({songId:song.id, candidateId:123, inputDir:dir, outputDir:dir + '/out'});
+    const saved = JSON.parse(await readFile(path, 'utf8'));
+    assert.equal(saved.source, 'https://lrclib.net/api/get/123');
+    assert.equal(saved.versionVerified, false);
+    assert.equal(saved.lines[0].startMs, 1000);
+    await assert.rejects(selectCandidate({songId:song.id, candidateId:123, inputDir:dir, outputDir:dir + '/out'}), {code:'EEXIST'});
   } finally { await rm(dir, {recursive:true, force:true}); }
 });

@@ -5,6 +5,9 @@
   "scripts": {
     "data:lyrics": "node scripts/lyrics-coverage.mjs",
     "data:collect-lyrics": "node scripts/collect-lyrics-cli.mjs",
+    "data:review-tour-lyrics": "node scripts/review-tour-lyrics.mjs",
+    "data:select-lyrics": "node scripts/select-lrclib-cli.mjs",
+    "data:select-tour-lyrics": "node scripts/select-tour-lyrics.mjs",
     "data:discography": "node scripts/fetch-discography.mjs",
     "data:releases": "node scripts/fetch-releases.mjs",
     "data:variants": "node scripts/fetch-variants.mjs",

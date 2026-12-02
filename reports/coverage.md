@@ -6,7 +6,9 @@ Périmètre : 29 titres provisoires de `PROJECT_SPEC.md` ; la liste et les versi
 
 Les 29 titres ont été interrogés. Pour chacun, au moins un résultat correspondant exactement au titre et à l'artiste comporte des paroles simples et au moins un comporte des paroles synchronisées. Ce sont des indicateurs de présence, pas des enregistrements validés : 7 titres ont un seul candidat avec album exact et 22 présentent plusieurs candidats ou une autre ambiguïté. L'album correspond exactement pour 27 titres ; 2 doivent être examinés. L'éventuelle différence de durée et le contenu des paroles n'ont pas été vérifiés. Les droits de conservation et redistribution restent à établir ; aucun texte n'est publié.
 
-Une collecte privée ultérieure du même jour conserve 556 candidats exacts titre/artiste pour les 29 titres, tous avec plusieurs candidats. Chaque titre possède au moins un candidat avec texte simple et un avec texte synchronisé. Plug In Baby et Unintended n'ont aucun candidat avec album exact. Ces résultats complets, y compris les textes, sont ignorés par Git dans `data/private/lrclib/` ; ils ne sont pas sélectionnés ni validés et ne remplacent pas les imports locaux.
+Une collecte privée ultérieure du même jour conserve 556 candidats exacts titre/artiste pour les 29 titres, tous avec plusieurs candidats. Chaque titre possède au moins un candidat avec texte simple et un avec texte synchronisé. Plug In Baby et Unintended n'ont aucun candidat avec album exact. Ces résultats complets, y compris les textes, sont ignorés par Git dans `data/private/lrclib/` et ne remplacent pas les imports locaux.
+
+Une sélection provisoire synchronisée a ensuite été enregistrée pour chacun des 29 titres dans `data/private/lyrics/`, sans validation du texte ni de la version. La collecte complémentaire a recherché 182 titres du catalogue provisoire : 139 ont au moins un candidat avec texte, 32 n'ont aucune correspondance exacte et 11 ont des candidats sans texte. Des pistes non musicales et variantes figurent dans ce périmètre ; ce n'est pas un décompte de chansons uniques. Ces 2 661 candidats restent à examiner.
 
 ## YouTube
 
