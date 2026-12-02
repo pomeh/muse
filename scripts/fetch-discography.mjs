@@ -16,7 +16,7 @@ for (;;) {
     const retry = Number(response.headers.get('retry-after'));
     await new Promise(resolve => setTimeout(resolve, Math.max(2000 * 2 ** attempt, Number.isFinite(retry) ? retry * 1000 : 0)));
   }
-  if (!response.ok) throw new Error(`MusicBrainz HTTP ${response.status}; Retry-After: ${response.headers.get('retry-after') || 'not supplied'}`);
+  if (!response.ok) throw new Error(`MusicBrainz HTTP ${response.status} at offset ${offset}; Retry-After: ${response.headers.get('retry-after') || 'not supplied'}`);
   const page = await response.json();
   if (!Array.isArray(page.recordings) || !Number.isInteger(page['recording-count'])) throw new Error('Unexpected MusicBrainz response');
   if (expected !== undefined && expected !== page['recording-count']) throw new Error('MusicBrainz collection changed during pagination; retry later');
@@ -27,6 +27,7 @@ for (;;) {
     recordings.push({id:r.id,title:r.title,disambiguation:r.disambiguation || undefined,lengthMs:r.length ?? undefined,video:r.video ?? false});
   }
   offset += page.recordings.length;
+  console.log(`MusicBrainz: ${offset}/${expected} recordings fetched`);
   if (offset >= expected) break;
   if (!page.recordings.length) throw new Error('Incomplete MusicBrainz pagination');
   await new Promise(resolve => setTimeout(resolve, 1200));
