@@ -66,3 +66,19 @@ test('download, offline reader, catalog search, concert session and deletion', a
     await browser.close();
   }
 });
+
+test('missing published lyrics are reported without deleting previous downloads', async () => {
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await context.newPage();
+  try {
+    await page.goto(baseURL);
+    await page.getByRole('button', { name: /Télécharger les paroles/ }).click();
+    await page.getByRole('status').filter({ hasText: '1 chansons téléchargées' }).waitFor();
+    await page.route('**/data/lyrics-tour.json', route => route.fulfill({ status: 404, body: '' }));
+    await page.getByRole('button', { name: /Télécharger les paroles/ }).click();
+    await page.getByRole('status').filter({ hasText: 'Les paroles ne sont pas disponibles sur ce site.' }).waitFor();
+    await page.reload();
+    await page.getByText('1 / 29 chansons téléchargées').waitFor();
+  } finally { await browser.close(); }
+});
