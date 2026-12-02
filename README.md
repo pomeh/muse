@@ -137,4 +137,12 @@ docker compose up preview
 # http://localhost:4173
 ```
 
-Depuis l'accueil, sélectionner les 29 fichiers JSON dans `data/private/lyrics/` avec « Importer les fichiers JSON ». Ils restent dans IndexedDB sur cet appareil et ne sont pas inclus dans le build. Les données de tournée et les sélections de paroles sont provisoires. La liste n'est pas une setlist ordonnée ; le lecteur horodaté est un minuteur manuel, sans synchronisation audio. Les données du navigateur peuvent être supprimées par celui-ci. Le fonctionnement hors ligne et l'installation restent à vérifier sur la véritable URL GitHub Pages et sur mobile avant publication.
+Pour préparer le téléchargement des paroles en local, exécuter d’abord :
+
+```bash
+docker compose run --rm tools npm run data:pack-lyrics
+```
+
+Cette commande valide les 29 sélections de `data/private/lyrics/` et crée `public/data/lyrics-tour.json`, ignoré par Git. Depuis le site, « Télécharger les paroles » récupère ce fichier statique et les enregistre dans IndexedDB sur l’appareil. Les sélections et la liste sont provisoires ; la liste n’est pas une setlist ordonnée. Le lecteur est un minuteur manuel sans synchronisation audio. Les données du navigateur peuvent être supprimées par celui-ci.
+
+**Le paquet contient des paroles protégées : servir ou déployer ce fichier le rend accessible aux visiteurs.** Tout build effectué après sa génération le copie dans `dist/data/lyrics-tour.json` et doit donc rester privé tant que les droits de publication ne sont pas établis. La génération des données est indépendante du build ; sans ce paquet, le bouton indique que les paroles sont indisponibles. L’installation et le fonctionnement hors ligne restent à vérifier sur la véritable URL GitHub Pages et sur mobile avant publication.
