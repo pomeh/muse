@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "data:lyrics": "node scripts/lyrics-coverage.mjs",
+    "data:collect-lyrics": "node scripts/collect-lyrics-cli.mjs",
     "data:discography": "node scripts/fetch-discography.mjs",
     "data:releases": "node scripts/fetch-releases.mjs",
     "data:variants": "node scripts/fetch-variants.mjs",

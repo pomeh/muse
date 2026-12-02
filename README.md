@@ -20,6 +20,14 @@ docker compose run --rm tools npm run data:report
 
 Le rapport `reports/private/lyrics-coverage.json` persiste sur l'hôte et est ignoré par Git. La collecte ne conserve aucun texte, s'arrête à la première erreur et recommence actuellement depuis le début à la relance ; les correspondances ambiguës et les versions ne sont pas validées. Ne pas interpréter une erreur comme une absence. La génération complète des packs et la publication restent à implémenter. Sous Linux, définir `LOCAL_UID` et `LOCAL_GID` dans `.env` si nécessaire pour les permissions ; sur Docker Desktop, le partage de fichiers gère habituellement la correspondance.
 
+Pour conserver localement les candidats de paroles de la tournée :
+
+```sh
+docker compose run --rm tools npm run data:collect-lyrics
+```
+
+Chaque recherche terminée est enregistrée dans `data/private/lrclib/<songId>.json`, hors Git et hors génération publique, avec ses textes, les métadonnées et la date de recherche. Les titres et artistes doivent correspondre exactement après normalisation ; tous les résultats correspondants sont conservés, y compris les versions alternatives. Aucun n'est sélectionné ni validé automatiquement, même si l'album correspond. Un résultat vide signifie seulement qu'aucun résultat exact n'a été trouvé. La commande saute les fichiers existants, s'arrête à la première erreur et peut être relancée ; pour refaire volontairement une recherche, déplacer son fichier privé au préalable. Les imports dans `data/private/lyrics/` ne sont pas modifiés. Les droits de publication restent à établir.
+
 Construire un catalogue statique **provisoire, limité aux métadonnées** :
 
 ```sh
