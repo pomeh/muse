@@ -1,0 +1,8 @@
+FROM node:22.14.0-alpine
+WORKDIR /work
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN mkdir -p public/data && cp tests/browser/fixtures/*.json public/data/ && npm run build && chown -R node:node node_modules/.vite-temp
+USER node
+CMD ["npm", "run", "preview"]

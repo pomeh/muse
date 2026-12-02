@@ -1,5 +1,10 @@
 .git
+.agents
+.codex
+.aws
 node_modules
 data/private
 reports/private
-.env
+.env*
+public/data
+dist

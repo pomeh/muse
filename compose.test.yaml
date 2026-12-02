@@ -1,0 +1,23 @@
+name: muse-browser-test
+services:
+  site:
+    build:
+      context: .
+      dockerfile: Dockerfile.test-site
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tester:
+    build:
+      context: .
+      dockerfile: Dockerfile.test-browser
+    depends_on:
+      site:
+        condition: service_healthy
+    network_mode: service:site
+    environment:
+      TEST_BASE_URL: http://localhost:4173/
+    init: true
+    ipc: host

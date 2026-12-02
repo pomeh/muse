@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const baseURL = process.env.TEST_BASE_URL || 'http://localhost:4173/';
+
+test('download, offline reader, catalog search, concert session and deletion', async () => {
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(baseURL);
+    assert.equal(await page.title(), 'Muse Companion');
+    await page.getByRole('button', { name: /Télécharger les paroles/ }).click();
+    await page.getByRole('status').filter({ hasText: '1 chansons téléchargées' }).waitFor();
+    await page.getByRole('button', { name: /Télécharger le catalogue/ }).click();
+    await page.getByRole('status').filter({ hasText: '1 enregistrements candidats' }).waitFor();
+    await page.reload();
+    await page.getByText('1 / 29 chansons téléchargées').waitFor();
+    await page.getByText('1 enregistrements candidats sur cet appareil').waitFor();
+    await page.getByRole('button', { name: /Mode concert/ }).click();
+    await page.getByRole('button', { name: /Be With You/ }).first().click();
+    await page.getByText('Imaginary first line').waitFor();
+    await page.getByRole('button', { name: '+5 s' }).click();
+    await page.getByRole('button', { name: 'Recherche', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Rechercher dans le répertoire' }).fill('imaginary star');
+    await page.getByRole('button', { name: /Imaginary Star/ }).click();
+    await page.getByText('Les paroles ne sont pas incluses pour cet enregistrement candidat.').waitFor();
+    await page.getByRole('button', { name: /Revenir à Be With You/ }).click();
+    await page.getByText('0:05', { exact: true }).waitFor();
+    await page.getByRole('button', { name: /Répertoire/ }).click();
+    await page.getByRole('button', { name: /Réviser les chansons/ }).click();
+    await page.getByRole('button', { name: /Imaginary Star/ }).waitFor();
+    await page.getByRole('button', { name: /Reprendre : Be With You/ }).click();
+    await page.getByText('0:05', { exact: true }).waitFor();
+    await page.getByRole('button', { name: /Répertoire/ }).click();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+    await page.reload();
+    await page.getByRole('button', { name: /Reprendre : Be With You/ }).click();
+    await page.getByText('Imaginary first line').waitFor();
+    await page.getByRole('button', { name: 'Recherche', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Rechercher dans le répertoire' }).fill('imaginary star');
+    await page.getByRole('button', { name: /Imaginary Star/ }).waitFor();
+    await page.getByRole('button', { name: 'Fermer' }).click();
+    await page.getByRole('button', { name: /Répertoire/ }).click();
+    await page.getByRole('button', { name: /Supprimer le catalogue complémentaire/ }).click();
+    await page.getByText('Catalogue complémentaire supprimé de cet appareil.').waitFor();
+    await page.getByRole('button', { name: /Supprimer les paroles de cet appareil/ }).click();
+    await page.getByText('Paroles supprimées de cet appareil.').waitFor();
+    await page.reload();
+    await page.getByText('0 / 29 chansons téléchargées').waitFor();
+    await page.getByText('0 enregistrements candidats sur cet appareil').waitFor();
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});

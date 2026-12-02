@@ -4,6 +4,15 @@ Projet non officiel. Une première interface PWA et un catalogue provisoire de l
 
 Docker et Docker Compose sont les seules dépendances de développement sur l'hôte. L'image, les tests, la validation et la génération du catalogue ont été exécutés avec Docker Compose le 2 décembre 2026.
 
+Les tests navigateur utilisent un Compose séparé avec deux conteneurs : un site compilé et un testeur Playwright/Chromium. Le site de test n'embarque que les fixtures fictives de `tests/browser/fixtures/`, jamais les données privées locales. Aucun port n'est publié sur l'hôte.
+
+```sh
+docker compose -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tester
+docker compose -f compose.test.yaml down
+```
+
+La première construction télécharge l'image Playwright et les dépendances. Les tests simulent un smartphone et le passage hors ligne dans Chromium ; ils ne remplacent pas les vérifications d'installation PWA et de Wake Lock sur des appareils réels ni sur l'URL GitHub Pages définitive.
+
 ```sh
 docker compose build
 docker compose run --rm tools npm test

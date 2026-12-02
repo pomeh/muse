@@ -1,0 +1,6 @@
+FROM mcr.microsoft.com/playwright:v1.51.1-noble
+WORKDIR /tests
+RUN npm install --no-save --no-package-lock playwright@1.51.1
+COPY tests/browser/ ./
+USER pwuser
+CMD ["node", "--test", "app.test.mjs"]
