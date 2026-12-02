@@ -70,3 +70,12 @@ docker compose run --rm tools npm run data:catalog
 ```
 
 La première commande conserve chaque sortie collectée séparément dans `data/private/releases/` et reprend sans retélécharger celles déjà présentes. Elle privilégie les éditions officielles britanniques au titre exact sans marqueur deluxe, puis la date ; ce classement est une hypothèse à vérifier, pas une preuve d'édition standard. Le catalogue privé `data/private/catalog.json` regroupe les enregistrements identiques, conserve les liens vers les sorties, et signale les titres identiques associés à des enregistrements distincts sans les fusionner automatiquement. Le nombre de candidats n'est pas un nombre de chansons uniques. La collecte est incomplète tant que toutes les sorties n'ont pas été examinées : plusieurs éditions de singles peuvent contenir des faces B différentes ; des raretés, reprises de concert et sorties non officielles nécessitent d'autres sources. Les données privées ne sont pas publiées par `data:build`.
+
+Pour examiner aussi les autres éditions officielles de singles et EP, afin d'identifier leurs faces B :
+
+```sh
+docker compose run --rm tools npm run data:variants
+docker compose run --rm tools npm run data:catalog
+```
+
+Cette collecte nécessite `data/private/release-index.json`, créé par `data:releases`. Elle est reprenable et peut nécessiter un grand nombre d'appels ; chaque édition est conservée séparément. Les pistes ainsi trouvées restent des candidats à dédoublonner et ne prouvent pas à elles seules l'exhaustivité des raretés ou reprises.
