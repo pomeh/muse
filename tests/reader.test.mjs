@@ -13,3 +13,10 @@ test('preferences and restored session reject malformed values', () => {
  assert.deepEqual(readSession({songId:'known', time:-20}, [{id:'known'}]), {songId:'known', time:0});
  assert.equal(normalizeSearch('ÉURASIA'), 'eurasia');
 });
+
+test('temporary search saves the original song and elapsed time', async () => {
+ const { savedPosition } = await import('../src/reader.js');
+ assert.deepEqual(savedPosition({ id: 'song-a' }, 74250), { songId: 'song-a', time: 74250 });
+ assert.deepEqual(savedPosition({ id: 'song-a' }, -1), { songId: 'song-a', time: 0 });
+ assert.equal(savedPosition(null, 10), null);
+});

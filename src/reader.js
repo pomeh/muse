@@ -18,3 +18,6 @@ export function readSession(value, songs) {
   if (!value || typeof value !== 'object' || !songs.some(song => song.id === value.songId)) return null;
   return { songId: value.songId, time: Number.isFinite(value.time) ? Math.max(0, value.time) : 0 };
 }
+export function savedPosition(song, time) {
+  return song ? { songId: song.id, time: Number.isFinite(time) ? Math.max(0, time) : 0 } : null;
+}
