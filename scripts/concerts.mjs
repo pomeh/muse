@@ -20,7 +20,7 @@ export function validateConcerts(concerts, songIds) {
 export function summarizeConcerts(concerts) {
   const groups = new Map(), songs = new Map();
   for (const concert of concerts) {
-    const key = JSON.stringify([concert.tourId, concert.entries]);
+    const key = JSON.stringify([concert.tourId, concert.entries.map(({songId, type, encore}) => [songId, type, encore])]);
     if (!groups.has(key)) groups.set(key, { tourId: concert.tourId, entries: concert.entries, concertIds: [] });
     groups.get(key).concertIds.push(concert.id);
     for (const id of new Set(concert.entries.filter(entry => entry.type === 'full').map(entry => entry.songId))) songs.set(id, (songs.get(id) || 0) + 1);

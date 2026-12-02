@@ -37,3 +37,19 @@ docker compose run --rm tools npm run data:videos
 La collecte pagine la playlist des uploads et vérifie les candidats avec `videos.list`. Le rapport local privé contient les identifiants et restrictions ; une erreur préserve le dernier rapport complet et aucun candidat n'est sélectionné automatiquement. Cette première mesure ne couvre pas les autres chaînes et ne prouve ni la bonne version ni la lecture effective. Les données YouTube doivent être actualisées ou supprimées conformément à leurs conditions ; le rapport n'est pas publié. Les corrections manuelles, les recherches complémentaires et la reprise de collecte restent à implémenter.
 
 La chaîne officielle du groupe est actuellement `@Museband` ; le collecteur utilise son identifiant de chaîne vérifié, car `@muse` désigne un autre compte. Les rapports de couverture sont provisoires : plusieurs versions peuvent correspondre à un titre et une vidéo déclarée intégrable peut être indisponible dans certains contextes.
+
+Importer localement des paroles TXT ou LRC dont vous êtes autorisé à disposer : placer le fichier sous `data/private/` (monté dans le conteneur), puis exécuter par exemple :
+
+```sh
+docker compose run --rm tools npm run data:import-lyrics -- --file data/private/exemple.lrc --song muse-hysteria --source "Source réelle" --permission-note "Justification réelle de l'utilisation locale"
+```
+
+L'import échoue si une version existe déjà ; déplacer ou supprimer volontairement l'ancien fichier local avant de recommencer. Les notes de permission sont déclaratives, pas une preuve de droit de publication. Les fichiers restent dans `data/private/`, hors Git et hors génération publique.
+
+Importer des relevés indépendants ou explicitement autorisés (JSON, hors Git) :
+
+```sh
+docker compose run --rm tools npm run data:concerts -- data/private/releves.json
+```
+
+Le JSON est un tableau de concerts. Chaque concert contient `id`, `tourId` (celui de `data/tour.json`), `date` ISO, `city`, `source` (`provider` et URL HTTP), et `entries`, dans l'ordre réel. Chaque entrée contient `songId`, `type` (`full`, `snippet`, `intro`, `instrumental`) et `encore` (booléen). Tous les identifiants doivent exister dans le catalogue. Le résultat privé `data/private/concerts.json` inclut les configurations identiques et les occurrences des morceaux complets. L'import refuse d'écraser un résultat existant ; il ne publie rien et ne valide pas les droits de la source.

@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "data:lyrics": "node scripts/lyrics-coverage.mjs",
+    "data:import-lyrics": "node scripts/import-lyrics-cli.mjs",
+    "data:concerts": "node scripts/import-concerts.mjs",
     "data:videos": "node scripts/video-coverage.mjs",
     "data:build": "node scripts/build-data.mjs",
     "data:validate": "node scripts/validate.mjs",
