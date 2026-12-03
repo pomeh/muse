@@ -13,7 +13,6 @@ test('download, offline reader, catalog search, concert session and deletion', a
   try {
     await page.goto(baseURL);
     assert.equal(await page.title(), 'Muse Companion');
-    await page.getByRole('button', { name: /Télécharger les paroles/ }).click();
     await page.getByRole('status').filter({ hasText: '1 chansons téléchargées' }).waitFor();
     await page.getByRole('button', { name: /Télécharger le catalogue/ }).click();
     await page.getByRole('status').filter({ hasText: '1 enregistrements candidats' }).waitFor();
@@ -21,8 +20,13 @@ test('download, offline reader, catalog search, concert session and deletion', a
     await page.getByText('1 / 29 chansons téléchargées').waitFor();
     await page.getByText('1 enregistrements candidats sur cet appareil').waitFor();
     await page.getByRole('button', { name: /Mode concert/ }).click();
+    await page.getByRole('button', { name: 'Version A' }).click();
+    assert.equal(await page.getByRole('button', { name: 'Version A' }).getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.song-list').getByRole('button', { name: /Unravelling/ }).count(), 0);
     await page.getByRole('button', { name: /Be With You/ }).first().click();
     await page.getByText('Imaginary first line').waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Version A' }).getAttribute('aria-pressed'), 'true');
+    await page.getByRole('button', { name: 'Version B' }).click();
     await page.getByRole('button', { name: '+5 s' }).click();
     await page.getByRole('button', { name: 'Recherche', exact: true }).click();
     await page.getByRole('textbox', { name: 'Rechercher dans le répertoire' }).fill('imaginary star');
@@ -31,6 +35,7 @@ test('download, offline reader, catalog search, concert session and deletion', a
     await page.getByRole('button', { name: /Revenir à Be With You/ }).click();
     await page.getByText('0:05', { exact: true }).waitFor();
     await page.getByRole('button', { name: /Répertoire/ }).click();
+    assert.equal(await page.getByRole('button', { name: 'Version B' }).getAttribute('aria-pressed'), 'true');
     await page.getByRole('button', { name: /Réviser les chansons/ }).click();
     await page.getByRole('button', { name: /Imaginary Star/ }).waitFor();
     await page.getByRole('button', { name: /Reprendre : Be With You/ }).click();
@@ -77,7 +82,7 @@ test('missing published lyrics are reported without deleting previous downloads'
     await page.getByRole('status').filter({ hasText: '1 chansons téléchargées' }).waitFor();
     await page.route('**/data/lyrics-tour.json', route => route.fulfill({ status: 404, body: '' }));
     await page.getByRole('button', { name: /Télécharger les paroles/ }).click();
-    await page.getByRole('status').filter({ hasText: 'Les paroles ne sont pas disponibles sur ce site.' }).waitFor();
+    await page.getByRole('status').filter({ hasText: 'Téléchargement indisponible pour le moment.' }).waitFor();
     await page.reload();
     await page.getByText('1 / 29 chansons téléchargées').waitFor();
   } finally { await browser.close(); }
