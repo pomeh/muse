@@ -13,10 +13,12 @@ const selectors = {
 };
 const languageSelect = document.querySelector('#language');
 const languageLabel = document.querySelector('label[for="language"]');
+const dates = { fr: '03 décembre 2026', en: '03 December 2026', es: '03 de diciembre de 2026', it: '03 dicembre 2026', de: '03. Dezember 2026', 'de-AT': '03. Dezember 2026', pt: '03 de dezembro de 2026', 'nl-BE': '03 december 2026' };
 let language;
 function browserLanguage() {
   for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language]) {
-    const code = tag?.toLowerCase().split('-')[0];
+    const normalized = tag?.toLowerCase();
+    const code = normalized === 'de-at' ? 'de-AT' : normalized?.split('-')[0] === 'nl' ? 'nl-BE' : normalized?.split('-')[0];
     if (Object.hasOwn(translations, code)) return code;
   }
   return 'en';
@@ -27,7 +29,7 @@ function renderLanguage(preference) {
   document.documentElement.lang = language;
   for (const [key, selector] of Object.entries(selectors)) document.querySelector(selector).innerHTML = text[key];
   languageLabel.textContent = text.language;
-  languageSelect.options[0].textContent = text.auto;
+  document.querySelector('.event-date').textContent = dates[language];
   languageSelect.value = preference === language ? language : 'auto';
   document.querySelector('#qr').setAttribute('aria-label', text.qr);
   document.querySelector('meta[name="description"]').content = text.description;

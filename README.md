@@ -186,4 +186,4 @@ Cette commande valide les métadonnées et crée `public/data/catalog-private.js
 
 La page autonome du TIFO est accessible à `tifo/` sous le chemin du site (par exemple `/muse/tifo/`). Elle est intégrée au build statique et son QR code pointe vers son adresse courante. Le contenu concerne le concert de Montpellier du 3 décembre ; les consignes proviennent des publications Muse France référencées dans `docs/TIFO.md`.
 
-La page TIFO est disponible en français, anglais, espagnol, italien et allemand. Le sélecteur conserve le choix sur l'appareil ; « Automatique » reprend les langues du navigateur, avec l'anglais comme solution de repli. L'adresse partagée et le QR code pointent toujours vers `tifo/`, sans paramètres de langue.
+La page TIFO est disponible en français, anglais, espagnol, italien, allemand (Allemagne et Autriche), portugais et néerlandais de Belgique. Le sélecteur conserve le choix sur l'appareil ; « Auto » reprend les langues du navigateur, avec l'anglais comme solution de repli. L'adresse partagée et le QR code pointent toujours vers `tifo/`, sans paramètres de langue.

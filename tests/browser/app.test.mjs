@@ -138,8 +138,38 @@ test('TIFO detects language, remembers a choice and shares the clean URL', async
       await page.getByRole('heading', { name: heading }).waitFor();
       assert.equal(await page.locator('html').getAttribute('lang'), code);
     }
+    for (const [code, date, challenge] of [
+      ['fr', '03 décembre 2026', /au moins une personne/i],
+      ['pt', '03 de dezembro de 2026', /pelo menos uma pessoa/i],
+      ['de-AT', '03. Dezember 2026', /mindestens einer Person/i],
+      ['nl-BE', '03 december 2026', /minstens één persoon/i],
+      ['es', '03 de diciembre de 2026', /al menos una persona/i],
+      ['it', '03 dicembre 2026', /almeno una persona/i],
+      ['en', '03 December 2026', /at least one person/i],
+      ['de', '03. Dezember 2026', /mindestens einer Person/i]
+    ]) {
+      await page.locator('#language').selectOption(code);
+      assert.equal(await page.locator('html').getAttribute('lang'), code);
+      assert.equal(await page.locator('.event-date').textContent(), date);
+      assert.match(await page.locator('.sharing p').first().textContent(), challenge);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `Page overflows in ${code}`);
+    }
     await page.locator('#language').selectOption('auto');
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+  } finally { await browser.close(); }
+});
+
+test('TIFO detects Austrian and Flemish browser locales', async () => {
+  const browser = await chromium.launch();
+  try {
+    for (const locale of ['de-AT', 'nl-BE', 'pt-PT']) {
+      const context = await browser.newContext({ locale });
+      const page = await context.newPage();
+      await page.goto(new URL('tifo/', baseURL).href);
+      await page.waitForFunction(() => document.querySelector('#qr').width === 220);
+      assert.equal(await page.locator('html').getAttribute('lang'), locale === 'pt-PT' ? 'pt' : locale);
+      await context.close();
+    }
   } finally { await browser.close(); }
 });
