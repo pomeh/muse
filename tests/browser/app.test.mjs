@@ -4,6 +4,31 @@ import { chromium } from 'playwright';
 
 const baseURL = process.env.TEST_BASE_URL || 'http://localhost:4173/';
 
+test('reader buttons and arrow keys navigate the selected concert, without interrupting dialogs', async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(baseURL);
+    await page.locator('.song-list').getByRole('button', { name: /Clearest Blue/ }).click();
+    const previous = page.getByRole('button', { name: '← Précédent' });
+    const next = page.getByRole('button', { name: 'Suivant →' });
+    assert.equal(await previous.isDisabled(), true);
+    await next.click();
+    await page.getByRole('heading', { name: 'Hexagons' }).waitFor();
+    await page.keyboard.press('ArrowRight');
+    await page.getByRole('heading', { name: 'The Sickness in You & I' }).waitFor();
+    await page.keyboard.press('ArrowLeft');
+    await page.getByRole('heading', { name: 'Hexagons' }).waitFor();
+    await page.getByRole('button', { name: 'Recherche', exact: true }).click();
+    await page.keyboard.press('ArrowRight');
+    await page.getByRole('heading', { name: 'Hexagons' }).waitFor();
+    await page.getByRole('button', { name: 'Fermer' }).click();
+    await previous.click();
+    await page.getByRole('heading', { name: 'Clearest Blue' }).waitFor();
+    assert.equal(await previous.isDisabled(), true);
+  } finally { await browser.close(); }
+});
+
 test('download, offline reader, catalog search, concert session and deletion', async () => {
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

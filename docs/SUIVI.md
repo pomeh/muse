@@ -34,6 +34,8 @@ Les sélections de paroles restent provisoires et leur exactitude n'est pas vér
 
 ## Dernières vérifications
 
+Le 3 décembre 2026, ajout des boutons précédent/suivant et des flèches clavier dans le lecteur ; ils suivent le répertoire actif et respectent les dialogues. Le build Docker réussit les 28 tests ; les 6 tests Chromium sous `/muse/` réussissent, dont la navigation et la recherche ouverte. Le plugin Browser n'étant pas disponible, les tests utilisent Playwright dans Docker. Aucun déploiement.
+
 Le 3 décembre 2026, correction des setlists : `docker compose build pages` réussit les 28 tests et la validation de l'artefact ; les 5 tests Chromium sous `/muse/` réussissent avec `compose.test.yaml`. Les données restent locales, sans publication.
 
 Le 3 décembre 2026 : `docker compose build pages` a réussi les 27 tests, la validation des données, le build et la validation du paquet statique ; les tests Chromium mobiles sous Docker Compose ont vérifié le téléchargement automatique, les variantes, le catalogue, la reprise et le hors-ligne sous `/muse/` avec des données de test. Le workflow GitHub Actions 46960661857 a réussi avant ces modifications ; les essais précédents sur l'URL réelle ne valident pas l'installation PWA ni le Wake Lock sur appareil physique. `docs/HANDOFF.md` et la durée de conservation de l'artefact du workflow comportent des modifications préexistantes non intégrées à ce changement.
