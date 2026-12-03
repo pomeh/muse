@@ -66,7 +66,8 @@ function App() {
  async function removeCatalog() { try { await catalogDb(null); setCatalog([]); setCatalogMessage('Catalogue complémentaire supprimé de cet appareil.'); } catch { setCatalogMessage('Suppression du catalogue impossible.'); } }
  const searchResults = searchSongs([...tour.songs, ...catalog], searchQuery);
  const repertoire = mode === 'revision' ? [...tour.songs, ...catalog].sort((a, b) => a.title.localeCompare(b.title, 'fr', {sensitivity:'base'})) : setlists[version];
- const filtered = searchSongs(repertoire, query);
+ const searchRepertoire = mode === 'concert' && query.trim() ? [...repertoire, ...concertSongs.filter(item => !repertoire.some(song => song.id === item.id)), ...catalog] : repertoire;
+ const filtered = searchSongs(searchRepertoire, query);
  const currentIndex = song ? repertoire.findIndex(item => item.id === song.id) : -1;
  function navigate(direction) { const next = currentIndex < 0 ? null : repertoire[currentIndex + direction]; if (next) select(next, {swipe:true}); }
  useEffect(() => {

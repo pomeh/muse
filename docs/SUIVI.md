@@ -40,6 +40,8 @@ Les sélections de paroles restent provisoires et leur exactitude n'est pas vér
 
 ## Dernières vérifications
 
+Le 3 décembre 2026, la recherche de l'accueil en mode concert inclut désormais, quand une recherche est saisie, les titres hors setlist et le catalogue complémentaire déjà téléchargé ; sans recherche, l'ordre de la setlist reste inchangé. « The Void » est présent dans le paquet. Le build Docker réussit les 29 tests et la validation ; les 6 tests Chromium sous `/muse/` réussissent au second essai, avec un titre fictif du catalogue. Le premier essai a reproduit l'échec intermittent connu sur la suppression des paroles hors ligne, après réussite de la recherche. Le plugin Browser n'est pas disponible ; Playwright est exécuté dans Docker. La correction n'est pas déployée.
+
 Le 3 décembre 2026, ajout des boutons précédent/suivant et des flèches clavier dans le lecteur ; ils suivent le répertoire actif et respectent les dialogues. Le build Docker réussit les 28 tests ; les 6 tests Chromium sous `/muse/` réussissent, dont la navigation et la recherche ouverte. Le plugin Browser n'étant pas disponible, les tests utilisent Playwright dans Docker. Aucun déploiement.
 
 Le 3 décembre 2026, correction des setlists : `docker compose build pages` réussit les 28 tests et la validation de l'artefact ; les 5 tests Chromium sous `/muse/` réussissent avec `compose.test.yaml`. Les données restent locales, sans publication.

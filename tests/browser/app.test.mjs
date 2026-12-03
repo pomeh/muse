@@ -45,6 +45,12 @@ test('download, offline reader, catalog search, concert session and deletion', a
     await page.getByText('2 chansons téléchargées').waitFor();
     await page.getByText('1 enregistrements candidats sur cet appareil').waitFor();
     await page.getByRole('button', { name: /Mode concert/ }).click();
+    const search = page.getByRole('textbox', { name: 'Rechercher un titre ou un album' });
+    await search.fill('imaginary star');
+    await page.locator('.song-list').getByRole('button', { name: /Imaginary Star/ }).click();
+    await page.getByText('Imaginary catalog line').waitFor();
+    await page.getByRole('button', { name: /Répertoire/ }).click();
+    await search.fill('');
     await page.getByRole('button', { name: 'Version A' }).click();
     assert.equal(await page.getByRole('button', { name: 'Version A' }).getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('.song-list').getByRole('button', { name: /Unravelling/ }).count(), 0);
