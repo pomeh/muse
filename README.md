@@ -19,7 +19,7 @@ La première construction télécharge l'image Playwright et les dépendances. L
 docker compose run --build --rm pages
 ```
 
-Cette commande exécute les tests et la validation dans Docker, puis construit un artefact statique isolé dans `.pages-output/`, ignoré par Git. Elle refuse de remplacer un répertoire de sortie non vide ; vider ou déplacer volontairement l'ancien artefact avant une nouvelle génération. Le build inclut et valide le paquet de paroles de tournée suivi dans `public/data/lyrics-tour.json` ; il exclut les autres données privées. Le catalogue complémentaire reste indisponible sur Pages.
+Cette commande exécute les tests et la validation dans Docker, puis construit un artefact statique isolé dans `.pages-output/`, ignoré par Git. Elle refuse de remplacer un répertoire de sortie non vide ; vider ou déplacer volontairement l'ancien artefact avant une nouvelle génération. Le build inclut et valide le paquet de paroles de tournée suivi dans `public/data/lyrics-tour.json` et, s'il existe, le paquet complémentaire local `public/data/catalog-lyrics.json`. Il exclut les réponses privées.
 
 Dans les paramètres Pages du dépôt, sélectionner **GitHub Actions** comme source. Le workflow **Prepare and deploy GitHub Pages** se déclenche à chaque push sur `main`, y compris après une fusion, et peut aussi être lancé manuellement depuis l'onglet Actions. Il teste le site sur `/muse/`, reconstruit l'artefact isolé et utilise les actions officielles Pages. Aucun déploiement n'est effectué par les commandes locales. Voir la [documentation GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
@@ -166,6 +166,14 @@ Pour préparer le téléchargement des paroles en local, exécuter d’abord :
 docker compose run --rm tools npm run data:pack-lyrics
 ```
 
+Pour préparer séparément le catalogue complémentaire et les paroles candidates déjà collectées :
+
+```bash
+docker compose run --rm tools npm run data:pack-catalog-lyrics
+```
+
+Cette commande produit `public/data/catalog-lyrics.json`, ignoré par Git. Elle ne modifie pas les réponses privées. Elle retient des correspondances exactes de titre et de parution, privilégie les paroles horodatées et indique que la version est non vérifiée. Les entrées sans correspondance restent sans paroles ; le catalogue lui-même n'est pas exhaustif. Dans l'application, « Télécharger le catalogue » charge aussi les paroles disponibles pour leur consultation hors ligne. Le build Docker inclut et valide le paquet s'il est présent ; un clone ou la CI ne le contiendra pas tant qu'il n'est pas fourni séparément.
+
 Cette commande valide les 29 sélections de `data/private/lyrics/` et crée `public/data/lyrics-tour.json`, suivi par Git. Depuis le site, « Télécharger les paroles » récupère ce fichier statique et les enregistre dans IndexedDB sur l’appareil. Les sélections et la liste sont provisoires ; la liste n’est pas une setlist ordonnée. Le lecteur est un minuteur manuel sans synchronisation audio. Les données du navigateur peuvent être supprimées par celui-ci.
 
 L'utilisateur a autorisé la publication du paquet de tournée dans le dépôt. Tout build le copie dans `dist/data/lyrics-tour.json` ; la génération des données reste indépendante du build. L’installation et le fonctionnement hors ligne restent à vérifier sur mobile et sur l'URL GitHub Pages après déploiement.
@@ -182,7 +190,7 @@ Pour rendre recherchables localement les candidats du catalogue privé :
 docker compose run --rm tools npm run data:pack-catalog
 ```
 
-Cette commande valide les métadonnées et crée `public/data/catalog-private.json`, ignoré par Git et copié dans `dist/data/` lors du build. Dans l'application, « Télécharger le catalogue » le conserve dans IndexedDB pour les recherches hors ligne ; il peut être supprimé indépendamment des paroles. Les titres de tournée restent prioritaires dans la recherche du lecteur. Les autres entrées représentent des enregistrements candidats incomplets et non vérifiés, avec leur provenance MusicBrainz ; plusieurs peuvent correspondre au même titre. Le paquet n'inclut pas leurs paroles. Une génération ou un téléchargement invalide conserve la version précédente. Ce fichier est destiné à un usage local : ne pas le publier avant d'avoir établi les conditions applicables aux données et à leur redistribution.
+Cette commande prépare l'ancien paquet local de métadonnées seules `public/data/catalog-private.json`, ignoré par Git. L'application l'utilise comme solution de repli quand le nouveau paquet avec paroles est absent. Les titres de tournée restent prioritaires dans la recherche ; les autres entrées représentent des enregistrements candidats incomplets et non vérifiés, avec leur provenance MusicBrainz. Le build Pages accepte uniquement le nouveau paquet complémentaire décrit ci-dessus.
 
 La page autonome du TIFO est accessible à `tifo/` sous le chemin du site (par exemple `/muse/tifo/`). Elle est intégrée au build statique et son QR code pointe vers son adresse courante. Le contenu concerne le concert de Montpellier du 3 décembre ; les consignes proviennent des publications Muse France référencées dans `docs/TIFO.md`.
 
