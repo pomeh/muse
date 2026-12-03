@@ -90,7 +90,7 @@ test('missing published lyrics are reported without deleting previous downloads'
 
 test('TIFO page works under the deployment subpath', async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' });
   try {
     await page.goto(baseURL);
     await page.getByRole('link', { name: /TIFO Montpellier/ }).click();
@@ -111,5 +111,35 @@ test('TIFO page works under the deployment subpath', async () => {
     assert.match(await page.getByRole('link', { name: /Google Play/ }).getAttribute('href'), /play\.google\.com/);
     await page.getByRole('link', { name: /Retour à Muse Companion/ }).click();
     assert.equal(new URL(page.url()).pathname, '/muse/');
+  } finally { await browser.close(); }
+});
+
+test('TIFO detects language, remembers a choice and shares the clean URL', async () => {
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ locale: 'es-ES', viewport: { width: 390, height: 844 } });
+  await context.addInitScript(() => { navigator.share = async data => { window.sharedData = data; }; });
+  const page = await context.newPage();
+  const tifoURL = new URL('tifo/', baseURL).href;
+  try {
+    await page.goto(`${tifoURL}?lang=fr#participer`);
+    await page.getByRole('heading', { name: /iluminemos Montpellier/i }).waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+    const qrWithQuery = await page.locator('#qr').evaluate(canvas => canvas.toDataURL());
+    await page.locator('#language').selectOption('de');
+    await page.getByRole('heading', { name: /erleuchten wir Montpellier/i }).waitFor();
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'de');
+    await page.locator('#share').click();
+    assert.equal(await page.evaluate(() => window.sharedData.url), tifoURL);
+    await page.goto(tifoURL);
+    assert.equal(await page.locator('#qr').evaluate(canvas => canvas.toDataURL()), qrWithQuery);
+    for (const [code, heading] of [['fr', /illuminons Montpellier/i], ['en', /light up Montpellier/i], ['it', /illuminiamo Montpellier/i]]) {
+      await page.locator('#language').selectOption(code);
+      await page.getByRole('heading', { name: heading }).waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'), code);
+    }
+    await page.locator('#language').selectOption('auto');
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'es');
   } finally { await browser.close(); }
 });
