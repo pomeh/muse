@@ -97,6 +97,16 @@ test('TIFO page works under the deployment subpath', async () => {
     assert.equal(new URL(page.url()).pathname, '/muse/tifo/');
     await page.getByRole('heading', { name: /illuminons Montpellier/i }).waitFor();
     assert.equal(await page.locator('#qr').evaluate(canvas => canvas.width), 220);
+    for (const width of [390, 1000]) {
+      await page.setViewportSize({ width, height: 844 });
+      const bounds = await page.locator('#qr').evaluate(canvas => {
+        const code = canvas.getBoundingClientRect();
+        const frame = canvas.parentElement.getBoundingClientRect();
+        return { codeWidth: code.width, codeHeight: code.height, inside: code.left >= frame.left && code.right <= frame.right && code.top >= frame.top && code.bottom <= frame.bottom };
+      });
+      assert.equal(bounds.inside, true, `QR code exceeds its frame at ${width}px`);
+      assert.ok(Math.abs(bounds.codeWidth - bounds.codeHeight) < 1, 'QR code must remain square');
+    }
     assert.match(await page.getByRole('link', { name: /App Store/ }).getAttribute('href'), /apps\.apple\.com/);
     assert.match(await page.getByRole('link', { name: /Google Play/ }).getAttribute('href'), /play\.google\.com/);
     await page.getByRole('link', { name: /Retour à Muse Companion/ }).click();
