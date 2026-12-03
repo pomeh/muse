@@ -28,7 +28,7 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: .pages-output
-          retention-days: 1
+          retention-days: 5
   deploy:
     needs: build
     runs-on: ubuntu-latest
