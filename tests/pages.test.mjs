@@ -15,9 +15,10 @@ test('Pages accepts only the complete validated tour pack and expected assets', 
   try {
     await mkdir(join(root, 'dist/assets'), { recursive: true });
     await mkdir(join(root, 'dist/data'));
+    await mkdir(join(root, 'dist/tifo'));
     await mkdir(join(root, 'data'));
     await writeFile(join(root, 'data/tour.json'), JSON.stringify(tour));
-    for (const name of ['index.html', 'manifest.webmanifest', 'sw.js', 'icon.svg', 'assets/index-abc.js']) await writeFile(join(root, 'dist', name), 'fixture');
+    for (const name of ['index.html', 'manifest.webmanifest', 'sw.js', 'icon.svg', 'assets/index-abc.js', 'tifo/index.html']) await writeFile(join(root, 'dist', name), 'fixture');
     const target = join(root, 'dist/data/lyrics-tour.json');
     await writeFile(target, JSON.stringify(pack));
     await run(process.execPath, [script], { cwd: root });

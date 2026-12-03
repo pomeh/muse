@@ -87,3 +87,19 @@ test('missing published lyrics are reported without deleting previous downloads'
     await page.getByText('1 / 29 chansons téléchargées').waitFor();
   } finally { await browser.close(); }
 });
+
+test('TIFO page works under the deployment subpath', async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(baseURL);
+    await page.getByRole('link', { name: /TIFO Montpellier/ }).click();
+    assert.equal(new URL(page.url()).pathname, '/muse/tifo/');
+    await page.getByRole('heading', { name: /illuminons Montpellier/i }).waitFor();
+    assert.equal(await page.locator('#qr').evaluate(canvas => canvas.width), 220);
+    assert.match(await page.getByRole('link', { name: /App Store/ }).getAttribute('href'), /apps\.apple\.com/);
+    assert.match(await page.getByRole('link', { name: /Google Play/ }).getAttribute('href'), /play\.google\.com/);
+    await page.getByRole('link', { name: /Retour à Muse Companion/ }).click();
+    assert.equal(new URL(page.url()).pathname, '/muse/');
+  } finally { await browser.close(); }
+});

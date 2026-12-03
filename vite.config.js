@@ -7,6 +7,7 @@ export default defineConfig({
   base: './',
   server: { host: '0.0.0.0' },
   preview: { host: '0.0.0.0' },
+  build: { rollupOptions: { input: { index: 'index.html', tifo: 'tifo/index.html' } } },
   plugins: [{
     name: 'precache-application-shell',
     async writeBundle(options, bundle) {

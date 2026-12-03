@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY index.html vite.config.js ./
 COPY src/ ./src/
+COPY tifo/ ./tifo/
 COPY data/tour.json ./data/tour.json
 COPY public/ ./public/
 COPY scripts/ ./scripts/

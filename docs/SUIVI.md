@@ -35,3 +35,9 @@ Les sélections de paroles restent provisoires et leur exactitude n'est pas vér
 ## Dernières vérifications
 
 Le 3 décembre 2026 : `docker compose build pages` a réussi les 27 tests, la validation des données, le build et la validation du paquet statique ; les tests Chromium mobiles sous Docker Compose ont vérifié le téléchargement automatique, les variantes, le catalogue, la reprise et le hors-ligne sous `/muse/` avec des données de test. Le workflow GitHub Actions 46960661857 a réussi avant ces modifications ; les essais précédents sur l'URL réelle ne valident pas l'installation PWA ni le Wake Lock sur appareil physique. `docs/HANDOFF.md` et la durée de conservation de l'artefact du workflow comportent des modifications préexistantes non intégrées à ce changement.
+
+## Page TIFO Montpellier
+
+Une page autonome `tifo/` présente les consignes Muse France pour le concert de Montpellier du 3 décembre, les liens App Store et Google Play, un QR code généré localement et le partage natif quand disponible. Les publications sources ont été fournies dans `docs/TIFO.md`, fichier utilisateur non suivi par Git ; la page renvoie aussi à la vidéo Muse France. La page est reliée au pied de page de l'application et inversement. Vérifier la page et son QR code sur l'URL de production après un futur déploiement autorisé ; aucun déploiement n'a été effectué pour ce changement.
+
+Vérification : `docker compose build pages` réussit les 27 tests et valide l'artefact ; les 3 tests Chromium de `compose.test.yaml` réussissent sous `/muse/`, dont les liens et le rendu du QR code de la page TIFO. La lecture physique du QR code et la publication réelle restent à vérifier.
