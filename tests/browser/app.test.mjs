@@ -10,8 +10,8 @@ test('reader buttons and arrow keys navigate the selected concert, without inter
   try {
     await page.goto(baseURL);
     await page.locator('.song-list').getByRole('button', { name: /Clearest Blue/ }).click();
-    const previous = page.getByRole('button', { name: '← Précédent' });
-    const next = page.getByRole('button', { name: 'Suivant →' });
+    const previous = page.getByRole('button', { name: /^← Précédent/ });
+    const next = page.getByRole('button', { name: /^Suivant/ });
     assert.equal(await previous.isDisabled(), true);
     await next.click();
     await page.getByRole('heading', { name: 'Hexagons' }).waitFor();
@@ -26,6 +26,46 @@ test('reader buttons and arrow keys navigate the selected concert, without inter
     await previous.click();
     await page.getByRole('heading', { name: 'Clearest Blue' }).waitFor();
     assert.equal(await previous.isDisabled(), true);
+  } finally { await browser.close(); }
+});
+
+test('insert a song into the concert and resume the same position offline', async () => {
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  try {
+    await page.goto(baseURL);
+    await page.getByRole('button', { name: /Télécharger le catalogue/ }).click();
+    await page.getByRole('status').filter({ hasText: '1 enregistrements candidats' }).waitFor();
+    await page.getByRole('button', { name: /Mode concert/ }).click();
+    await page.locator('.song-list').getByRole('button', { name: /Hush/ }).click();
+    await page.getByRole('button', { name: 'Ajouter après' }).click();
+    await page.getByRole('textbox', { name: 'Rechercher dans le répertoire' }).fill('imaginary star');
+    await page.getByRole('dialog').getByRole('button', { name: /Imaginary Star/ }).click();
+    await page.getByRole('heading', { name: 'Imaginary Star' }).waitFor();
+    await page.getByText('Imaginary catalog line').waitFor();
+    const previous = page.getByRole('button', { name: /Précédent : Hush/ });
+    const next = page.getByRole('button', { name: /Suivant : Interlude/ });
+    await previous.click();
+    await page.getByRole('heading', { name: 'Hush' }).waitFor();
+    await page.getByRole('button', { name: /Suivant : Imaginary Star/ }).click();
+    await next.waitFor();
+    await page.getByRole('button', { name: /Répertoire/ }).click();
+    const rows = await page.locator('.song-list .song-name').allTextContents();
+    assert.ok(rows.findIndex(row => row.includes('Hush')) + 1 === rows.findIndex(row => row.includes('Imaginary Star')));
+    await page.getByRole('button', { name: 'Version B' }).click();
+    assert.equal(await page.locator('.song-list').getByRole('button', { name: /Imaginary Star/ }).count(), 0);
+    await page.getByRole('button', { name: 'Version A' }).click();
+    await page.locator('.song-list').getByRole('button', { name: /Imaginary Star/ }).waitFor();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+    await page.reload();
+    await page.getByRole('button', { name: /Reprendre : Imaginary Star/ }).click();
+    await page.getByText('Imaginary catalog line').waitFor();
+    await page.getByRole('button', { name: /Précédent : Hush/ }).waitFor();
+    await page.getByRole('button', { name: /Suivant : Interlude/ }).waitFor();
   } finally { await browser.close(); }
 });
 
