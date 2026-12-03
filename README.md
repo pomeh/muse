@@ -19,7 +19,7 @@ La première construction télécharge l'image Playwright et les dépendances. L
 docker compose run --build --rm pages
 ```
 
-Cette commande exécute les tests et la validation dans Docker, puis construit un artefact statique isolé dans `.pages-output/`, ignoré par Git. Elle refuse de remplacer un répertoire de sortie non vide ; vider ou déplacer volontairement l'ancien artefact avant une nouvelle génération. Le build inclut et valide le paquet de paroles de tournée suivi dans `public/data/lyrics-tour.json` et, s'il existe, le paquet complémentaire local `public/data/catalog-lyrics.json`. Il exclut les réponses privées.
+Cette commande exécute les tests et la validation dans Docker, puis construit un artefact statique isolé dans `.pages-output/`, ignoré par Git. Elle refuse de remplacer un répertoire de sortie non vide ; vider ou déplacer volontairement l'ancien artefact avant une nouvelle génération. Le build inclut et valide les paquets suivis `public/data/lyrics-tour.json` et `public/data/catalog-lyrics.json`. Il exclut les réponses privées.
 
 Dans les paramètres Pages du dépôt, sélectionner **GitHub Actions** comme source. Le workflow **Prepare and deploy GitHub Pages** se déclenche à chaque push sur `main`, y compris après une fusion, et peut aussi être lancé manuellement depuis l'onglet Actions. Il teste le site sur `/muse/`, reconstruit l'artefact isolé et utilise les actions officielles Pages. Aucun déploiement n'est effectué par les commandes locales. Voir la [documentation GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
@@ -172,7 +172,7 @@ Pour préparer séparément le catalogue complémentaire et les paroles candidat
 docker compose run --rm tools npm run data:pack-catalog-lyrics
 ```
 
-Cette commande produit `public/data/catalog-lyrics.json`, ignoré par Git. Elle ne modifie pas les réponses privées. Elle retient des correspondances exactes de titre et de parution, privilégie les paroles horodatées et indique que la version est non vérifiée. Les entrées sans correspondance restent sans paroles ; le catalogue lui-même n'est pas exhaustif. Dans l'application, « Télécharger le catalogue » charge aussi les paroles disponibles pour leur consultation hors ligne. Le build Docker inclut et valide le paquet s'il est présent ; un clone ou la CI ne le contiendra pas tant qu'il n'est pas fourni séparément.
+Cette commande produit `public/data/catalog-lyrics.json`, suivi par Git avec l'autorisation de l'utilisateur. Elle ne modifie pas les réponses privées. Elle retient des correspondances exactes de titre et de parution, privilégie les paroles horodatées et indique que la version est non vérifiée. Les entrées sans correspondance restent sans paroles ; le catalogue lui-même n'est pas exhaustif. Dans l'application, « Télécharger le catalogue » charge aussi les paroles disponibles pour leur consultation hors ligne. Le build Docker inclut et valide ce paquet.
 
 Cette commande valide les 29 sélections de `data/private/lyrics/` et crée `public/data/lyrics-tour.json`, suivi par Git. Depuis le site, « Télécharger les paroles » récupère ce fichier statique et les enregistre dans IndexedDB sur l’appareil. Les sélections et la liste sont provisoires ; la liste n’est pas une setlist ordonnée. Le lecteur est un minuteur manuel sans synchronisation audio. Les données du navigateur peuvent être supprimées par celui-ci.
 

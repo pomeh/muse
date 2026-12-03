@@ -13,16 +13,14 @@ if (!assets.length || assets.some(name => !/^(index|tifo|modulepreload-polyfill)
 const tifo = await readdir(join(root, 'tifo'));
 if (tifo.length !== 1 || tifo[0] !== 'index.html') throw new Error('Unexpected TIFO artifact');
 const data = await readdir(join(root, 'data'));
-if (!data.includes('lyrics-tour.json') || data.some(name => !['lyrics-tour.json', 'catalog-lyrics.json'].includes(name))) throw new Error('Unexpected Pages data');
+if (data.length !== 2 || !data.includes('lyrics-tour.json') || !data.includes('catalog-lyrics.json')) throw new Error('Missing or unexpected Pages data');
 const tour = JSON.parse(await readFile('data/tour.json', 'utf8'));
 const pack = JSON.parse(await readFile(join(root, 'data/lyrics-tour.json'), 'utf8'));
 validateLyricsPack(pack, tour.songs, tour.tourId);
 if (pack.lyrics.length !== tour.songs.length) throw new Error('Lyrics pack must cover the complete tour');
-if (data.includes('catalog-lyrics.json')) {
-  const extra = JSON.parse(await readFile(join(root, 'data/catalog-lyrics.json'), 'utf8'));
-  const songs = validateCatalog(extra.catalog, tour.songs);
-  validateLyricsPack(extra, songs, tour.tourId);
-}
+const extra = JSON.parse(await readFile(join(root, 'data/catalog-lyrics.json'), 'utf8'));
+const songs = validateCatalog(extra.catalog, tour.songs);
+validateLyricsPack(extra, songs, tour.tourId);
 async function check(path) {
   const stat = await lstat(path);
   if (stat.isSymbolicLink() || (!stat.isFile() && !stat.isDirectory())) throw new Error(`Unexpected artifact entry: ${path}`);

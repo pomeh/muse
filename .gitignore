@@ -4,6 +4,7 @@ data/private/
 reports/private/
 public/data/*
 !public/data/lyrics-tour.json
+!public/data/catalog-lyrics.json
 
 dist/
 .pages-output/
